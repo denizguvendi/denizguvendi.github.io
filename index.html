@@ -254,7 +254,7 @@
   <header>
     <h1>deniz güvendi</h1>
     <button id="aboutBtn">About</button>
-    <p>Architect · Ghent - Istanbul </p>
+    <p>Architect · Istanbul · Ghent · 🟢Bangkok</p>
     <p style="font-size: 0.85em;"> guvendi.archigrad@gmail.com </p>
   </header>
 
@@ -377,13 +377,29 @@ graduation Istanbul Technical University BSc.Architecture 2019, KU Leuven MSc.Ar
 
     // ---- likes: real count (Vercel) + optional baseline ----
     const BASELINE_LIKES = true;   // set false to show only real likes
+    const BASE_FILE = 'likes.json';   // your curated starting numbers
+    let baseCfg = {};
+    async function loadBase() {
+      try { baseCfg = await (await fetch(BASE_FILE)).json(); }
+      catch (e) { baseCfg = {}; }
+    }
+    function hash01(str) {                       // stable 0..1 per filename
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return (h >>> 0) / 4294967295;
+    }
+    // longest matching key wins: an exact image path beats its folder, a folder beats "default"
     function baseLikes(src) {
       if (!BASELINE_LIKES) return 0;
-      let h = 2166136261;                       // stable hash -> same number every visit
-      for (let i = 0; i < src.length; i++) { h ^= src.charCodeAt(i); h = Math.imul(h, 16777619); }
-      h >>>= 0;
-      if (h % 4 === 0) return 0;                // a quarter of images stay at zero
-      return 150 + (h % 3200) + ((h >>> 8) % 1700);
+      let best = null, len = -1;
+      for (const k in baseCfg) {
+        if (k !== 'default' && src.startsWith(k) && k.length > len) { best = baseCfg[k]; len = k.length; }
+      }
+      if (best === null) best = baseCfg['default'];
+      if (best == null) return 0;
+      const r = hash01(src);
+      if (Array.isArray(best)) return Math.round(best[0] + r * (best[1] - best[0]));
+      return Math.round(best * (0.92 + r * 0.16));   // single number: +-8% so they are not identical
     }
     const getLikes = src => baseLikes(src) + (likes[src] || 0);
 
@@ -745,13 +761,16 @@ graduation Istanbul Technical University BSc.Architecture 2019, KU Leuven MSc.Ar
 
     // Load data and initialize
     initObserver();
-    Promise.all([fetch("files.json").then(r => r.json()), loadMeta()])
+    Promise.all([fetch("files.json").then(r => r.json()), loadMeta(), loadBase()])
       .then(([data]) => {
         fullTree = data;
         collectAllProjects(data);
         renderMainPage();
       })
-      .catch(err => console.error("Failed to load files.json", err));
+      .catch(err => {
+        console.error("Failed to load files.json", err);
+        gallery.innerHTML = '<p style="padding:1rem;color:#aaa">Could not load files.json. It must sit next to index.html at the site root.</p>';
+      });
 
     // likes arrive whenever the API answers; the grid never waits for them
     loadLikes().then(() => {
