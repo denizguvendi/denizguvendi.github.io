@@ -7,9 +7,7 @@
       "Screenshot 2026-04-04 030340.png",
       "Screenshot 2026-04-04 030446.png",
       "Screenshot 2026-04-04 030801.png",
-      "Screenshot 2026-04-04 030827.png",
       "Screenshot 2026-04-04 030841.png",
-      "Screenshot 2026-04-04 030849.png",
       "Screenshot 2026-04-04 030927.png",
       "Screenshot 2026-04-04 030958.png",
       "Screenshot 2026-04-04 031058.png",
@@ -21,7 +19,6 @@
       "Screenshot 2026-04-04 031701.png",
       "Screenshot 2026-04-04 150652.png",
       "Screenshot 2026-04-04 150719.png",
-      "Screenshot 2026-04-04 151500.png",
       "Screenshot 2026-04-05 224350.png",
       "Screenshot 2026-07-14 163806.png",
       "Screenshot 2026-11-19 053642.png",
@@ -34,26 +31,22 @@
       "Screenshot 2026-11-26 151906.png",
       "Screenshot 2026-11-26 171410.png",
       "Screenshot 2026-11-26 173129.png",
-      "Screenshot 2026-11-27 050655.png",
       "Screenshot 2026-11-27 052750.png",
       "Screenshot 2026-11-27 064544.png",
       "Screenshot 2026-11-27 071714.png",
       "Screenshot 2026-11-27 072525.png",
       "Screenshot 2026-11-28 003334.png",
-      "Screenshot 2026-11-28 003511.png",
       "Screenshot 2026-11-28 003628.png",
       "Screenshot 2026-11-28 003643.png",
       "Screenshot 2026-11-28 030126.png",
       "Screenshot 2026-11-28 030345.png",
       "Screenshot 2026-11-28 161332.png",
-      "Screenshot 2026-11-28 161625.png",
       "Screenshot 2026-11-28 161630.png",
       "Screenshot 2026-11-28 162015.png",
       "Screenshot 2026-11-28 162054.png",
       "Screenshot 2026-11-28 213639.png",
       "WhatsApp Image 2026-11-30 at 05.18.41 (1).jpeg",
       "WhatsApp Image 2026-11-30 at 05.18.41 (2).jpeg",
-      "WhatsApp Image 2026-11-30 at 05.18.41 (3).jpeg",
       "WhatsApp Image 2026-11-30 at 05.18.41 (4).jpeg",
       "WhatsApp Image 2026-11-30 at 05.18.41.jpeg",
       "WhatsApp Image 2026-11-30 at 06.30.08.jpeg",
@@ -163,35 +156,6 @@
             ]
           },
           {
-            "name": "03_exhibition",
-            "path": "01_archigrad.io/01_projects/03_exhibition",
-            "type": "folder",
-            "images": [
-              "00mili7.jpg",
-              "15col.JPG",
-              "327333651_1344798902961894_169792352890608322626_n.jpg",
-              "DSC05323.JPG",
-              "exhibition_bangkokemotionmap (3).png",
-              "exhibition_bangkokemotionmap (4).png",
-              "exhibition_bangkokemotionmap (5).jpg",
-              "exhibition_bangkokemotionmap (6).jpg",
-              "game.png",
-              "gamez.png",
-              "int_game_joris (2).png",
-              "plan.png",
-              "post.jpg",
-              "post1.jpg",
-              "post2.jpg",
-              "qr.jpg",
-              "sion.JPG",
-              "tables.png"
-            ],
-            "videos": [],
-            "pdfs": [],
-            "embeds": [],
-            "children": []
-          },
-          {
             "name": "04_arch",
             "path": "01_archigrad.io/01_projects/04_arch",
             "type": "folder",
@@ -275,8 +239,8 @@
         "embeds": [],
         "children": [
           {
-            "name": "INDA-PARADE",
-            "path": "01_archigrad.io/02_curation/INDA-PARADE",
+            "name": "exhibition",
+            "path": "01_archigrad.io/02_curation/exhibition",
             "type": "folder",
             "images": [
               "initialidea.png",
@@ -294,8 +258,36 @@
             ],
             "children": [
               {
+                "name": "03_exhibition",
+                "path": "01_archigrad.io/02_curation/exhibition/03_exhibition",
+                "type": "folder",
+                "images": [
+                  "00mili7.jpg",
+                  "15col.JPG",
+                  "327333651_1344798902961894_169792352890608322626_n.jpg",
+                  "DSC05323.JPG",
+                  "exhibition_bangkokemotionmap (3).png",
+                  "exhibition_bangkokemotionmap (4).png",
+                  "exhibition_bangkokemotionmap (5).jpg",
+                  "exhibition_bangkokemotionmap (6).jpg",
+                  "game.png",
+                  "gamez.png",
+                  "int_game_joris (2).png",
+                  "plan.png",
+                  "post.jpg",
+                  "post1.jpg",
+                  "post2.jpg",
+                  "qr.jpg",
+                  "tables.png"
+                ],
+                "videos": [],
+                "pdfs": [],
+                "embeds": [],
+                "children": []
+              },
+              {
                 "name": "Event_Posters",
-                "path": "01_archigrad.io/02_curation/INDA-PARADE/Event_Posters",
+                "path": "01_archigrad.io/02_curation/exhibition/Event_Posters",
                 "type": "folder",
                 "images": [
                   "00.png",
@@ -317,7 +309,7 @@
               },
               {
                 "name": "LED_Display",
-                "path": "01_archigrad.io/02_curation/INDA-PARADE/LED_Display",
+                "path": "01_archigrad.io/02_curation/exhibition/LED_Display",
                 "type": "folder",
                 "images": [
                   "pixelsort_joris (1).png",
@@ -360,7 +352,7 @@
               },
               {
                 "name": "Sorted",
-                "path": "01_archigrad.io/02_curation/INDA-PARADE/Sorted",
+                "path": "01_archigrad.io/02_curation/exhibition/Sorted",
                 "type": "folder",
                 "images": [
                   "0.png",
@@ -393,7 +385,7 @@
               },
               {
                 "name": "drawinggame_deniz",
-                "path": "01_archigrad.io/02_curation/INDA-PARADE/drawinggame_deniz",
+                "path": "01_archigrad.io/02_curation/exhibition/drawinggame_deniz",
                 "type": "folder",
                 "images": [
                   "g (1).png",
@@ -429,7 +421,7 @@
               },
               {
                 "name": "exhibition",
-                "path": "01_archigrad.io/02_curation/INDA-PARADE/exhibition",
+                "path": "01_archigrad.io/02_curation/exhibition/exhibition",
                 "type": "folder",
                 "images": [
                   "exhibition (1).JPG",
@@ -453,7 +445,7 @@
               },
               {
                 "name": "interactivegame_joris",
-                "path": "01_archigrad.io/02_curation/INDA-PARADE/interactivegame_joris",
+                "path": "01_archigrad.io/02_curation/exhibition/interactivegame_joris",
                 "type": "folder",
                 "images": [
                   "int_game_joris (1).png",
@@ -490,8 +482,8 @@
             ]
           },
           {
-            "name": "INDA_Design Experimentation",
-            "path": "01_archigrad.io/02_curation/INDA_Design Experimentation",
+            "name": "internationalworkshop",
+            "path": "01_archigrad.io/02_curation/internationalworkshop",
             "type": "folder",
             "images": [
               "DEX (1).jpg",
