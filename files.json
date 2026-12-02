@@ -520,28 +520,6 @@
     "embeds": [],
     "children": [
       {
-        "name": "DEX_masterslave_BAyear3",
-        "path": "02_teaching/DEX_masterslave_BAyear3",
-        "type": "folder",
-        "images": [
-          "AIA!_studentwork.gif",
-          "Chat_Peachy_mapping.jpg",
-          "bangkok_bts_data_pollution_sound (1).png",
-          "bangkok_bts_data_pollution_sound (2).png",
-          "bangkok_bts_data_pollution_sound (3).png",
-          "bangkok_bts_data_pollution_sound (4).png",
-          "bangkok_bts_data_pollution_sound (5).png",
-          "bangkok_bts_data_pollution_sound (6).png",
-          "bangkok_bts_data_pollution_sound (7).png"
-        ],
-        "videos": [],
-        "pdfs": [],
-        "embeds": [
-          "about.txt"
-        ],
-        "children": []
-      },
-      {
         "name": "designstudio",
         "path": "02_teaching/designstudio",
         "type": "folder",
@@ -623,8 +601,61 @@
         "children": []
       },
       {
-        "name": "designtools&skills_BAyear1",
-        "path": "02_teaching/designtools&skills_BAyear1",
+        "name": "kitbash",
+        "path": "02_teaching/kitbash",
+        "type": "folder",
+        "images": [
+          "barcelonachair.png",
+          "kitbashing (2).gif",
+          "wearable-closeup.png",
+          "wearable-karmarenderer.png",
+          "wearable.gif"
+        ],
+        "videos": [],
+        "pdfs": [],
+        "embeds": [],
+        "children": []
+      },
+      {
+        "name": "nationalpark",
+        "path": "02_teaching/nationalpark",
+        "type": "folder",
+        "images": [
+          "Screenshot 2025-02-24 015810.png",
+          "Screenshot 2025-02-24 020739.png",
+          "khaoyai_map.png",
+          "khaoyai_wayfinding.png",
+          "observationtower (1).png",
+          "observationtower (2).png",
+          "observationtower (3).png",
+          "observationtower (5).png",
+          "student (1).png",
+          "student (10).png",
+          "student (11).png",
+          "student (12).png",
+          "student (13).png",
+          "student (2).png",
+          "student (3).png",
+          "student (4).png",
+          "student (5).png",
+          "student (6).png",
+          "student (7).png",
+          "student (8).png",
+          "student (9).png"
+        ],
+        "videos": [
+          "khaoyai_wayfinding1.mp4",
+          "khaoyai_wayfinding2.mp4",
+          "khaoyai_wayfinding3.mp4",
+          "khaoyai_wayfinding4.mp4"
+        ],
+        "pdfs": [],
+        "embeds": [],
+        "children": []
+      },
+      {
+        "name": "skillworkshops",
+        "path": "02_teaching/skillworkshops",
         "type": "folder",
         "images": [
           "ashoppingplague.png",
@@ -635,8 +666,49 @@
         "embeds": [],
         "children": [
           {
-            "name": "digitalmaking_BlenderIntroY1",
-            "path": "02_teaching/designtools&skills_BAyear1/digitalmaking_BlenderIntroY1",
+            "name": "osm",
+            "path": "02_teaching/skillworkshops/osm",
+            "type": "folder",
+            "images": [
+              "openstreetmap_houdiniLabs (1).jpg",
+              "openstreetmap_houdiniLabs (1).png",
+              "openstreetmap_houdiniLabs (2).jpg",
+              "openstreetmap_houdiniLabs (2).png",
+              "openstreetmap_houdiniLabs (3).png",
+              "openstreetmap_houdiniLabs (4).png",
+              "openstreetmap_houdiniLabs (5).png",
+              "openstreetmap_houdiniLabs (6).png"
+            ],
+            "videos": [],
+            "pdfs": [],
+            "embeds": [
+              "about.txt"
+            ],
+            "children": []
+          },
+          {
+            "name": "procedural",
+            "path": "02_teaching/skillworkshops/procedural",
+            "type": "folder",
+            "images": [
+              "intro_procedural_year1 (1).gif",
+              "intro_procedural_year1 (1).jpg"
+            ],
+            "videos": [
+              "intro_procedural_year1 (1).mp4",
+              "intro_procedural_year1 (2).mp4",
+              "intro_procedural_year1 (3).mp4",
+              "intro_procedural_year1 (4).mp4"
+            ],
+            "pdfs": [],
+            "embeds": [
+              "about.txt"
+            ],
+            "children": []
+          },
+          {
+            "name": "wrldbld",
+            "path": "02_teaching/skillworkshops/wrldbld",
             "type": "folder",
             "images": [
               "0 (1).png",
@@ -647,7 +719,6 @@
               "0 (6).png",
               "0 (7).png",
               "0 (8).png",
-              "AA_city_bottom.png",
               "Screenshot 2025-01-27 002827.png",
               "Screenshot 2025-01-27 002957.png",
               "Screenshot 2025-01-27 003013.png",
@@ -694,105 +765,31 @@
             ],
             "videos": [],
             "pdfs": [],
-            "embeds": [
-              "about.txt"
-            ],
-            "children": []
-          },
-          {
-            "name": "osm_houdiniIntroY1",
-            "path": "02_teaching/designtools&skills_BAyear1/osm_houdiniIntroY1",
-            "type": "folder",
-            "images": [
-              "openstreetmap_houdiniLabs (1).jpg",
-              "openstreetmap_houdiniLabs (1).png",
-              "openstreetmap_houdiniLabs (2).jpg",
-              "openstreetmap_houdiniLabs (2).png",
-              "openstreetmap_houdiniLabs (3).png",
-              "openstreetmap_houdiniLabs (4).png",
-              "openstreetmap_houdiniLabs (5).png",
-              "openstreetmap_houdiniLabs (6).png"
-            ],
-            "videos": [],
-            "pdfs": [],
-            "embeds": [
-              "about.txt"
-            ],
-            "children": []
-          },
-          {
-            "name": "procedural_introY1",
-            "path": "02_teaching/designtools&skills_BAyear1/procedural_introY1",
-            "type": "folder",
-            "images": [
-              "intro_procedural_year1 (1).gif",
-              "intro_procedural_year1 (1).jpg"
-            ],
-            "videos": [
-              "intro_procedural_year1 (1).mp4",
-              "intro_procedural_year1 (2).mp4",
-              "intro_procedural_year1 (3).mp4",
-              "intro_procedural_year1 (4).mp4"
-            ],
-            "pdfs": [],
-            "embeds": [
-              "about.txt"
-            ],
+            "embeds": [],
             "children": []
           }
         ]
       },
       {
-        "name": "khaoyai_student_work",
-        "path": "02_teaching/khaoyai_student_work",
+        "name": "workshops",
+        "path": "02_teaching/workshops",
         "type": "folder",
         "images": [
-          "Screenshot 2025-02-24 015810.png",
-          "Screenshot 2025-02-24 020739.png",
-          "khaoyai_map.png",
-          "khaoyai_wayfinding.png",
-          "observationtower (1).png",
-          "observationtower (2).png",
-          "observationtower (3).png",
-          "observationtower (5).png",
-          "student (1).png",
-          "student (10).png",
-          "student (11).png",
-          "student (12).png",
-          "student (13).png",
-          "student (2).png",
-          "student (3).png",
-          "student (4).png",
-          "student (5).png",
-          "student (6).png",
-          "student (7).png",
-          "student (8).png",
-          "student (9).png"
-        ],
-        "videos": [
-          "khaoyai_wayfinding1.mp4",
-          "khaoyai_wayfinding2.mp4",
-          "khaoyai_wayfinding3.mp4",
-          "khaoyai_wayfinding4.mp4"
-        ],
-        "pdfs": [],
-        "embeds": [],
-        "children": []
-      },
-      {
-        "name": "ws_kitbash",
-        "path": "02_teaching/ws_kitbash",
-        "type": "folder",
-        "images": [
-          "barcelonachair.png",
-          "kitbashing (2).gif",
-          "wearable-closeup.png",
-          "wearable-karmarenderer.png",
-          "wearable.gif"
+          "AIA!_studentwork.gif",
+          "Chat_Peachy_mapping.jpg",
+          "bangkok_bts_data_pollution_sound (1).png",
+          "bangkok_bts_data_pollution_sound (2).png",
+          "bangkok_bts_data_pollution_sound (3).png",
+          "bangkok_bts_data_pollution_sound (4).png",
+          "bangkok_bts_data_pollution_sound (5).png",
+          "bangkok_bts_data_pollution_sound (6).png",
+          "bangkok_bts_data_pollution_sound (7).png"
         ],
         "videos": [],
         "pdfs": [],
-        "embeds": [],
+        "embeds": [
+          "about.txt"
+        ],
         "children": []
       }
     ]
