@@ -3,74 +3,85 @@
     "name": "01_archigrad.io",
     "path": "01_archigrad.io",
     "type": "folder",
-    "images": [
-      "Screenshot 2026-04-04 030340.png",
-      "Screenshot 2026-04-04 030446.png",
-      "Screenshot 2026-04-04 030801.png",
-      "Screenshot 2026-04-04 030841.png",
-      "Screenshot 2026-04-04 030927.png",
-      "Screenshot 2026-04-04 030958.png",
-      "Screenshot 2026-04-04 031058.png",
-      "Screenshot 2026-04-04 031244.png",
-      "Screenshot 2026-04-04 031345.png",
-      "Screenshot 2026-04-04 031404.png",
-      "Screenshot 2026-04-04 031456.png",
-      "Screenshot 2026-04-04 031644.png",
-      "Screenshot 2026-04-04 031701.png",
-      "Screenshot 2026-04-04 150652.png",
-      "Screenshot 2026-04-04 150719.png",
-      "Screenshot 2026-04-05 224350.png",
-      "Screenshot 2026-07-14 163806.png",
-      "Screenshot 2026-11-19 053642.png",
-      "Screenshot 2026-11-19 053820.png",
-      "Screenshot 2026-11-19 054427.png",
-      "Screenshot 2026-11-19 071001.png",
-      "Screenshot 2026-11-20 055520.png",
-      "Screenshot 2026-11-20 055720.png",
-      "Screenshot 2026-11-26 151738.png",
-      "Screenshot 2026-11-26 151906.png",
-      "Screenshot 2026-11-26 171410.png",
-      "Screenshot 2026-11-26 173129.png",
-      "Screenshot 2026-11-27 052750.png",
-      "Screenshot 2026-11-27 064544.png",
-      "Screenshot 2026-11-27 071714.png",
-      "Screenshot 2026-11-27 072525.png",
-      "Screenshot 2026-11-28 003334.png",
-      "Screenshot 2026-11-28 003628.png",
-      "Screenshot 2026-11-28 003643.png",
-      "Screenshot 2026-11-28 030126.png",
-      "Screenshot 2026-11-28 030345.png",
-      "Screenshot 2026-11-28 161332.png",
-      "Screenshot 2026-11-28 161630.png",
-      "Screenshot 2026-11-28 162015.png",
-      "Screenshot 2026-11-28 162054.png",
-      "Screenshot 2026-11-28 213639.png",
-      "WhatsApp Image 2026-11-30 at 05.18.41 (1).jpeg",
-      "WhatsApp Image 2026-11-30 at 05.18.41 (4).jpeg",
-      "WhatsApp Image 2026-11-30 at 05.18.41.jpeg",
-      "WhatsApp Image 2026-11-30 at 06.30.08.jpeg",
-      "WhatsApp Image 2026-11-30 at 06.31.26.jpeg",
-      "WhatsApp Image 2026-11-30 at 06.46.02 (1).jpeg",
-      "WhatsApp Image 2026-11-30 at 06.46.02 (2).jpeg",
-      "WhatsApp Image 2026-11-30 at 06.46.02 (4).jpeg",
-      "WhatsApp Image 2026-11-30 at 06.46.02 (6).jpeg",
-      "WhatsApp Image 2026-11-30 at 06.46.02 (7).jpeg",
-      "WhatsApp Image 2026-11-30 at 06.46.02 (8).jpeg",
-      "WhatsApp Image 2026-11-30 at 06.46.02.jpeg",
-      "casing01.png",
-      "inetreactive.png",
-      "logo-bc.png",
-      "logo.png"
-    ],
+    "images": [],
     "videos": [],
     "pdfs": [],
-    "embeds": [
-      "about.txt"
-    ],
+    "embeds": [],
+    "htmls": [],
     "children": [
       {
-        "name": "01_projects",
-        "path": "01_archigrad.io/01_projects",
+        "name": "01_about",
+        "path": "01_archigrad.io/01_about",
+        "type": "folder",
+        "images": [
+          "Screenshot 2026-04-04 030340.png",
+          "Screenshot 2026-04-04 030446.png",
+          "Screenshot 2026-04-04 030801.png",
+          "Screenshot 2026-04-04 030841.png",
+          "Screenshot 2026-04-04 030927.png",
+          "Screenshot 2026-04-04 030958.png",
+          "Screenshot 2026-04-04 031058.png",
+          "Screenshot 2026-04-04 031244.png",
+          "Screenshot 2026-04-04 031345.png",
+          "Screenshot 2026-04-04 031404.png",
+          "Screenshot 2026-04-04 031456.png",
+          "Screenshot 2026-04-04 031644.png",
+          "Screenshot 2026-04-04 031701.png",
+          "Screenshot 2026-04-04 150652.png",
+          "Screenshot 2026-04-04 150719.png",
+          "Screenshot 2026-04-05 224350.png",
+          "Screenshot 2026-07-14 163806.png",
+          "Screenshot 2026-11-19 053642.png",
+          "Screenshot 2026-11-19 053820.png",
+          "Screenshot 2026-11-19 054427.png",
+          "Screenshot 2026-11-19 071001.png",
+          "Screenshot 2026-11-20 055520.png",
+          "Screenshot 2026-11-20 055720.png",
+          "Screenshot 2026-11-26 151738.png",
+          "Screenshot 2026-11-26 151906.png",
+          "Screenshot 2026-11-26 171410.png",
+          "Screenshot 2026-11-26 173129.png",
+          "Screenshot 2026-11-27 052750.png",
+          "Screenshot 2026-11-27 064544.png",
+          "Screenshot 2026-11-27 071714.png",
+          "Screenshot 2026-11-27 072525.png",
+          "Screenshot 2026-11-28 003334.png",
+          "Screenshot 2026-11-28 003628.png",
+          "Screenshot 2026-11-28 003643.png",
+          "Screenshot 2026-11-28 030126.png",
+          "Screenshot 2026-11-28 030345.png",
+          "Screenshot 2026-11-28 161332.png",
+          "Screenshot 2026-11-28 161630.png",
+          "Screenshot 2026-11-28 162015.png",
+          "Screenshot 2026-11-28 162054.png",
+          "Screenshot 2026-11-28 213639.png",
+          "WhatsApp Image 2026-11-30 at 05.18.41 (1).jpeg",
+          "WhatsApp Image 2026-11-30 at 05.18.41 (4).jpeg",
+          "WhatsApp Image 2026-11-30 at 05.18.41.jpeg",
+          "WhatsApp Image 2026-11-30 at 06.30.08.jpeg",
+          "WhatsApp Image 2026-11-30 at 06.31.26.jpeg",
+          "WhatsApp Image 2026-11-30 at 06.46.02 (1).jpeg",
+          "WhatsApp Image 2026-11-30 at 06.46.02 (2).jpeg",
+          "WhatsApp Image 2026-11-30 at 06.46.02 (4).jpeg",
+          "WhatsApp Image 2026-11-30 at 06.46.02 (6).jpeg",
+          "WhatsApp Image 2026-11-30 at 06.46.02 (7).jpeg",
+          "WhatsApp Image 2026-11-30 at 06.46.02 (8).jpeg",
+          "WhatsApp Image 2026-11-30 at 06.46.02.jpeg",
+          "casing01.png",
+          "inetreactive.png",
+          "logo-bc.png"
+        ],
+        "videos": [],
+        "pdfs": [],
+        "embeds": [],
+        "htmls": [
+          "about.html"
+        ],
+        "children": []
+      },
+      {
+        "name": "02_projects",
+        "path": "01_archigrad.io/02_projects",
         "type": "folder",
         "images": [
           "logo-bc.png"
@@ -78,75 +89,11 @@
         "videos": [],
         "pdfs": [],
         "embeds": [],
+        "htmls": [],
         "children": [
           {
-            "name": "01_community",
-            "path": "01_archigrad.io/01_projects/01_community",
-            "type": "folder",
-            "images": [
-              "0.jpeg",
-              "1.jpeg",
-              "2.jpeg",
-              "4.jpeg",
-              "5.jpeg",
-              "6.jpeg",
-              "7.jpeg",
-              "blend.png",
-              "budget.jpg",
-              "built.jpg",
-              "corrupt.jpeg",
-              "dia.png",
-              "diag.png",
-              "exploded.jpg",
-              "field_10.png",
-              "field_11.png",
-              "field_12.png",
-              "field_13.png",
-              "field_14.png",
-              "field_15.png",
-              "field_16.png",
-              "field_17.png",
-              "field_18.png",
-              "field_19.png",
-              "field_2.png",
-              "field_20.png",
-              "field_21.png",
-              "field_22.png",
-              "field_23.png",
-              "field_24.png",
-              "field_25.png",
-              "field_26.png",
-              "field_27.png",
-              "field_28.png",
-              "field_29.png",
-              "field_3.png",
-              "field_30.png",
-              "field_31.png",
-              "field_4.png",
-              "field_5.png",
-              "field_6.png",
-              "field_7.png",
-              "field_8.png",
-              "field_9.png",
-              "int.jpeg",
-              "legal.jpg",
-              "plan.jpg",
-              "pro.jpeg",
-              "process.jpeg",
-              "ren.jpeg",
-              "site.jpeg",
-              "site2.png",
-              "sitee.png",
-              "students.jpeg"
-            ],
-            "videos": [],
-            "pdfs": [],
-            "embeds": [],
-            "children": []
-          },
-          {
             "name": "02_arch",
-            "path": "01_archigrad.io/01_projects/02_arch",
+            "path": "01_archigrad.io/02_projects/02_arch",
             "type": "folder",
             "images": [
               "A3_archigrad.io_AA2.jpg",
@@ -193,10 +140,13 @@
             "videos": [],
             "pdfs": [],
             "embeds": [],
+            "htmls": [
+              "iceland.html"
+            ],
             "children": [
               {
                 "name": "09",
-                "path": "01_archigrad.io/01_projects/02_arch/09",
+                "path": "01_archigrad.io/02_projects/02_arch/09",
                 "type": "folder",
                 "images": [
                   "iceland (1).png",
@@ -213,13 +163,307 @@
                 "videos": [],
                 "pdfs": [],
                 "embeds": [],
+                "htmls": [],
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "03_curation",
+            "path": "01_archigrad.io/02_projects/03_curation",
+            "type": "folder",
+            "images": [],
+            "videos": [],
+            "pdfs": [],
+            "embeds": [],
+            "htmls": [],
+            "children": [
+              {
+                "name": "exhibition",
+                "path": "01_archigrad.io/02_projects/03_curation/exhibition",
+                "type": "folder",
+                "images": [
+                  "Screenshot 2025-04-20 230250.png",
+                  "Screenshot 2025-04-21 004822.png",
+                  "Screenshot 2025-04-21 023540.png",
+                  "Screenshot 2025-04-21 031322.png",
+                  "Screenshot 2025-04-21 071153.png",
+                  "Screenshot 2025-04-21 095931.png",
+                  "initialidea.png",
+                  "parade (1).png",
+                  "parade (2).png",
+                  "parade (3).png",
+                  "parade-plan.jpg",
+                  "promotion.gif",
+                  "sorting.png"
+                ],
+                "videos": [],
+                "pdfs": [],
+                "embeds": [],
+                "htmls": [
+                  "PARADE.html"
+                ],
+                "children": [
+                  {
+                    "name": "03_exhibition",
+                    "path": "01_archigrad.io/02_projects/03_curation/exhibition/03_exhibition",
+                    "type": "folder",
+                    "images": [
+                      "00mili7.jpg",
+                      "15col.JPG",
+                      "327333651_1344798902961894_169792352890608322626_n.jpg",
+                      "DSC05323.JPG",
+                      "exhibition_bangkokemotionmap (3).png",
+                      "exhibition_bangkokemotionmap (4).png",
+                      "exhibition_bangkokemotionmap (5).jpg",
+                      "exhibition_bangkokemotionmap (6).jpg",
+                      "game.png",
+                      "gamez.png",
+                      "int_game_joris (2).png",
+                      "plan.png",
+                      "post.jpg",
+                      "post1.jpg",
+                      "post2.jpg",
+                      "qr.jpg",
+                      "tables.png"
+                    ],
+                    "videos": [],
+                    "pdfs": [],
+                    "embeds": [],
+                    "htmls": [],
+                    "children": []
+                  },
+                  {
+                    "name": "Event_Posters",
+                    "path": "01_archigrad.io/02_projects/03_curation/exhibition/Event_Posters",
+                    "type": "folder",
+                    "images": [
+                      "00.png",
+                      "houdini_details_deniz (1).png",
+                      "houdini_details_deniz (2).png",
+                      "houdini_details_deniz (3).png",
+                      "houdini_details_deniz (4).png",
+                      "instagram1.gif",
+                      "instagramnoiz.gif",
+                      "instanoiz2.gif",
+                      "processing_deniz (1).png",
+                      "processing_deniz (2).png",
+                      "processing_deniz (3).png"
+                    ],
+                    "videos": [],
+                    "pdfs": [],
+                    "embeds": [],
+                    "htmls": [],
+                    "children": []
+                  },
+                  {
+                    "name": "LED_Display",
+                    "path": "01_archigrad.io/02_projects/03_curation/exhibition/LED_Display",
+                    "type": "folder",
+                    "images": [
+                      "pixelsort_joris (1).png",
+                      "pixelsort_joris (11).png",
+                      "pixelsort_joris (15).png",
+                      "pixelsort_joris (18).png",
+                      "pixelsort_joris (19).png",
+                      "pixelsort_joris (22).png",
+                      "pixelsort_joris (25).png",
+                      "pixelsort_joris (26).png",
+                      "pixelsort_joris (27).png",
+                      "pixelsort_joris (28).png",
+                      "pixelsort_joris (29).png",
+                      "pixelsort_joris (30).png",
+                      "pixelsort_joris (31).png",
+                      "pixelsort_joris (32).png",
+                      "pixelsort_joris (33).png",
+                      "pixelsort_joris (34).png",
+                      "pixelsort_joris (35).png",
+                      "pixelsort_joris (5).png",
+                      "pixelsort_joris (61).png",
+                      "pixelsort_joris (62).png",
+                      "pixelsort_joris (63).png",
+                      "pixelsort_joris (65).png",
+                      "pixelsort_joris (67).png",
+                      "pixelsort_joris (68).png",
+                      "pixelsort_joris (69).png",
+                      "pixelsort_joris (7).png",
+                      "pixelsort_joris (70).png",
+                      "pixelsort_joris (71).png",
+                      "pixelsort_joris (72).png",
+                      "pixelsort_joris (73).png",
+                      "pixelsort_joris (8).png",
+                      "pixelsort_joris (9).png"
+                    ],
+                    "videos": [],
+                    "pdfs": [],
+                    "embeds": [],
+                    "htmls": [],
+                    "children": []
+                  },
+                  {
+                    "name": "Sorted",
+                    "path": "01_archigrad.io/02_projects/03_curation/exhibition/Sorted",
+                    "type": "folder",
+                    "images": [
+                      "0.png",
+                      "tables (1).png",
+                      "tables (10).png",
+                      "tables (11).png",
+                      "tables (12).png",
+                      "tables (13).png",
+                      "tables (14).png",
+                      "tables (15).png",
+                      "tables (16).png",
+                      "tables (17).png",
+                      "tables (18).png",
+                      "tables (19).png",
+                      "tables (2).png",
+                      "tables (20).png",
+                      "tables (21).png",
+                      "tables (3).png",
+                      "tables (4).png",
+                      "tables (5).png",
+                      "tables (6).png",
+                      "tables (7).png",
+                      "tables (8).png",
+                      "tables (9).png"
+                    ],
+                    "videos": [],
+                    "pdfs": [],
+                    "embeds": [],
+                    "htmls": [],
+                    "children": []
+                  },
+                  {
+                    "name": "drawinggame_deniz",
+                    "path": "01_archigrad.io/02_projects/03_curation/exhibition/drawinggame_deniz",
+                    "type": "folder",
+                    "images": [
+                      "g (1).png",
+                      "g (10).png",
+                      "g (11).png",
+                      "g (12).png",
+                      "g (13).png",
+                      "g (14).png",
+                      "g (15).png",
+                      "g (16).png",
+                      "g (17).png",
+                      "g (18).png",
+                      "g (19).png",
+                      "g (2).png",
+                      "g (20).png",
+                      "g (21).png",
+                      "g (22).png",
+                      "g (23).png",
+                      "g (25).png",
+                      "g (26).png",
+                      "g (3).png",
+                      "g (4).png",
+                      "g (5).png",
+                      "g (6).png",
+                      "g (7).png",
+                      "g (8).png",
+                      "g (9).png"
+                    ],
+                    "videos": [],
+                    "pdfs": [],
+                    "embeds": [],
+                    "htmls": [],
+                    "children": []
+                  },
+                  {
+                    "name": "exhibition",
+                    "path": "01_archigrad.io/02_projects/03_curation/exhibition/exhibition",
+                    "type": "folder",
+                    "images": [
+                      "exhibition (1).JPG",
+                      "exhibition (10).JPG",
+                      "exhibition (11).JPG",
+                      "exhibition (2).JPG",
+                      "exhibition (3).JPG",
+                      "exhibition (4).JPG",
+                      "exhibition (5).JPG",
+                      "exhibition (6).JPG",
+                      "exhibition (7).JPG",
+                      "exhibition (8).JPG",
+                      "exhibition (9).JPG",
+                      "exhibition.JPG",
+                      "lecture_noiz.JPG"
+                    ],
+                    "videos": [],
+                    "pdfs": [],
+                    "embeds": [],
+                    "htmls": [],
+                    "children": []
+                  },
+                  {
+                    "name": "interactivegame_joris",
+                    "path": "01_archigrad.io/02_projects/03_curation/exhibition/interactivegame_joris",
+                    "type": "folder",
+                    "images": [
+                      "int_game_joris (1).png",
+                      "int_game_joris (10).png",
+                      "int_game_joris (11).png",
+                      "int_game_joris (12).png",
+                      "int_game_joris (13).png",
+                      "int_game_joris (14).png",
+                      "int_game_joris (15).png",
+                      "int_game_joris (16).png",
+                      "int_game_joris (17).png",
+                      "int_game_joris (18).png",
+                      "int_game_joris (19).png",
+                      "int_game_joris (2).png",
+                      "int_game_joris (20).png",
+                      "int_game_joris (21).png",
+                      "int_game_joris (22).png",
+                      "int_game_joris (23).png",
+                      "int_game_joris (24).png",
+                      "int_game_joris (25).png",
+                      "int_game_joris (3).png",
+                      "int_game_joris (4).png",
+                      "int_game_joris (5).png",
+                      "int_game_joris (6).png",
+                      "int_game_joris (7).png",
+                      "int_game_joris (8).png",
+                      "int_game_joris (9).png"
+                    ],
+                    "videos": [],
+                    "pdfs": [],
+                    "embeds": [],
+                    "htmls": [],
+                    "children": []
+                  }
+                ]
+              },
+              {
+                "name": "internationalworkshop",
+                "path": "01_archigrad.io/02_projects/03_curation/internationalworkshop",
+                "type": "folder",
+                "images": [
+                  "DEX (1).jpg",
+                  "DEX (2).jpg",
+                  "DEX (3).jpg",
+                  "DEX (4).jpg",
+                  "DEX (5).jpg",
+                  "DEXTable_Curate.png",
+                  "Screenshot 2025-04-16 233006.png",
+                  "Screenshot 2025-04-16 233147.png",
+                  "Screenshot 2025-04-16 233422.png",
+                  "Screenshot 2025-04-17 005351.png"
+                ],
+                "videos": [],
+                "pdfs": [],
+                "embeds": [],
+                "htmls": [
+                  "dex.html"
+                ],
                 "children": []
               }
             ]
           },
           {
             "name": "04_arch",
-            "path": "01_archigrad.io/01_projects/04_arch",
+            "path": "01_archigrad.io/02_projects/04_arch",
             "type": "folder",
             "images": [
               "0.png",
@@ -287,277 +531,58 @@
             "videos": [],
             "pdfs": [],
             "embeds": [],
+            "htmls": [
+              "saudi.html"
+            ],
             "children": []
-          }
-        ]
-      },
-      {
-        "name": "02_curation",
-        "path": "01_archigrad.io/02_curation",
-        "type": "folder",
-        "images": [],
-        "videos": [],
-        "pdfs": [],
-        "embeds": [],
-        "children": [
-          {
-            "name": "exhibition",
-            "path": "01_archigrad.io/02_curation/exhibition",
-            "type": "folder",
-            "images": [
-              "initialidea.png",
-              "parade (1).png",
-              "parade (2).png",
-              "parade (3).png",
-              "parade-plan.jpg",
-              "promotion.gif",
-              "sorting.png"
-            ],
-            "videos": [],
-            "pdfs": [],
-            "embeds": [
-              "PARADE.txt"
-            ],
-            "children": [
-              {
-                "name": "03_exhibition",
-                "path": "01_archigrad.io/02_curation/exhibition/03_exhibition",
-                "type": "folder",
-                "images": [
-                  "00mili7.jpg",
-                  "15col.JPG",
-                  "327333651_1344798902961894_169792352890608322626_n.jpg",
-                  "DSC05323.JPG",
-                  "exhibition_bangkokemotionmap (3).png",
-                  "exhibition_bangkokemotionmap (4).png",
-                  "exhibition_bangkokemotionmap (5).jpg",
-                  "exhibition_bangkokemotionmap (6).jpg",
-                  "game.png",
-                  "gamez.png",
-                  "int_game_joris (2).png",
-                  "plan.png",
-                  "post.jpg",
-                  "post1.jpg",
-                  "post2.jpg",
-                  "qr.jpg",
-                  "tables.png"
-                ],
-                "videos": [],
-                "pdfs": [],
-                "embeds": [],
-                "children": []
-              },
-              {
-                "name": "Event_Posters",
-                "path": "01_archigrad.io/02_curation/exhibition/Event_Posters",
-                "type": "folder",
-                "images": [
-                  "00.png",
-                  "houdini_details_deniz (1).png",
-                  "houdini_details_deniz (2).png",
-                  "houdini_details_deniz (3).png",
-                  "houdini_details_deniz (4).png",
-                  "instagram1.gif",
-                  "instagramnoiz.gif",
-                  "instanoiz2.gif",
-                  "processing_deniz (1).png",
-                  "processing_deniz (2).png",
-                  "processing_deniz (3).png"
-                ],
-                "videos": [],
-                "pdfs": [],
-                "embeds": [],
-                "children": []
-              },
-              {
-                "name": "LED_Display",
-                "path": "01_archigrad.io/02_curation/exhibition/LED_Display",
-                "type": "folder",
-                "images": [
-                  "pixelsort_joris (1).png",
-                  "pixelsort_joris (11).png",
-                  "pixelsort_joris (15).png",
-                  "pixelsort_joris (18).png",
-                  "pixelsort_joris (19).png",
-                  "pixelsort_joris (22).png",
-                  "pixelsort_joris (25).png",
-                  "pixelsort_joris (26).png",
-                  "pixelsort_joris (27).png",
-                  "pixelsort_joris (28).png",
-                  "pixelsort_joris (29).png",
-                  "pixelsort_joris (30).png",
-                  "pixelsort_joris (31).png",
-                  "pixelsort_joris (32).png",
-                  "pixelsort_joris (33).png",
-                  "pixelsort_joris (34).png",
-                  "pixelsort_joris (35).png",
-                  "pixelsort_joris (5).png",
-                  "pixelsort_joris (61).png",
-                  "pixelsort_joris (62).png",
-                  "pixelsort_joris (63).png",
-                  "pixelsort_joris (65).png",
-                  "pixelsort_joris (67).png",
-                  "pixelsort_joris (68).png",
-                  "pixelsort_joris (69).png",
-                  "pixelsort_joris (7).png",
-                  "pixelsort_joris (70).png",
-                  "pixelsort_joris (71).png",
-                  "pixelsort_joris (72).png",
-                  "pixelsort_joris (73).png",
-                  "pixelsort_joris (8).png",
-                  "pixelsort_joris (9).png"
-                ],
-                "videos": [],
-                "pdfs": [],
-                "embeds": [],
-                "children": []
-              },
-              {
-                "name": "Sorted",
-                "path": "01_archigrad.io/02_curation/exhibition/Sorted",
-                "type": "folder",
-                "images": [
-                  "0.png",
-                  "tables (1).png",
-                  "tables (10).png",
-                  "tables (11).png",
-                  "tables (12).png",
-                  "tables (13).png",
-                  "tables (14).png",
-                  "tables (15).png",
-                  "tables (16).png",
-                  "tables (17).png",
-                  "tables (18).png",
-                  "tables (19).png",
-                  "tables (2).png",
-                  "tables (20).png",
-                  "tables (21).png",
-                  "tables (3).png",
-                  "tables (4).png",
-                  "tables (5).png",
-                  "tables (6).png",
-                  "tables (7).png",
-                  "tables (8).png",
-                  "tables (9).png"
-                ],
-                "videos": [],
-                "pdfs": [],
-                "embeds": [],
-                "children": []
-              },
-              {
-                "name": "drawinggame_deniz",
-                "path": "01_archigrad.io/02_curation/exhibition/drawinggame_deniz",
-                "type": "folder",
-                "images": [
-                  "g (1).png",
-                  "g (10).png",
-                  "g (11).png",
-                  "g (12).png",
-                  "g (13).png",
-                  "g (14).png",
-                  "g (15).png",
-                  "g (16).png",
-                  "g (17).png",
-                  "g (18).png",
-                  "g (19).png",
-                  "g (2).png",
-                  "g (20).png",
-                  "g (21).png",
-                  "g (22).png",
-                  "g (23).png",
-                  "g (25).png",
-                  "g (26).png",
-                  "g (3).png",
-                  "g (4).png",
-                  "g (5).png",
-                  "g (6).png",
-                  "g (7).png",
-                  "g (8).png",
-                  "g (9).png"
-                ],
-                "videos": [],
-                "pdfs": [],
-                "embeds": [],
-                "children": []
-              },
-              {
-                "name": "exhibition",
-                "path": "01_archigrad.io/02_curation/exhibition/exhibition",
-                "type": "folder",
-                "images": [
-                  "exhibition (1).JPG",
-                  "exhibition (10).JPG",
-                  "exhibition (11).JPG",
-                  "exhibition (2).JPG",
-                  "exhibition (3).JPG",
-                  "exhibition (4).JPG",
-                  "exhibition (5).JPG",
-                  "exhibition (6).JPG",
-                  "exhibition (7).JPG",
-                  "exhibition (8).JPG",
-                  "exhibition (9).JPG",
-                  "exhibition.JPG",
-                  "lecture_noiz.JPG"
-                ],
-                "videos": [],
-                "pdfs": [],
-                "embeds": [],
-                "children": []
-              },
-              {
-                "name": "interactivegame_joris",
-                "path": "01_archigrad.io/02_curation/exhibition/interactivegame_joris",
-                "type": "folder",
-                "images": [
-                  "int_game_joris (1).png",
-                  "int_game_joris (10).png",
-                  "int_game_joris (11).png",
-                  "int_game_joris (12).png",
-                  "int_game_joris (13).png",
-                  "int_game_joris (14).png",
-                  "int_game_joris (15).png",
-                  "int_game_joris (16).png",
-                  "int_game_joris (17).png",
-                  "int_game_joris (18).png",
-                  "int_game_joris (19).png",
-                  "int_game_joris (2).png",
-                  "int_game_joris (20).png",
-                  "int_game_joris (21).png",
-                  "int_game_joris (22).png",
-                  "int_game_joris (23).png",
-                  "int_game_joris (24).png",
-                  "int_game_joris (25).png",
-                  "int_game_joris (3).png",
-                  "int_game_joris (4).png",
-                  "int_game_joris (5).png",
-                  "int_game_joris (6).png",
-                  "int_game_joris (7).png",
-                  "int_game_joris (8).png",
-                  "int_game_joris (9).png"
-                ],
-                "videos": [],
-                "pdfs": [],
-                "embeds": [],
-                "children": []
-              }
-            ]
           },
           {
-            "name": "internationalworkshop",
-            "path": "01_archigrad.io/02_curation/internationalworkshop",
+            "name": "05_community",
+            "path": "01_archigrad.io/02_projects/05_community",
             "type": "folder",
             "images": [
-              "DEX (1).jpg",
-              "DEX (2).jpg",
-              "DEX (3).jpg",
-              "DEX (4).jpg",
-              "DEX (5).jpg",
-              "DEXTable_Curate.png"
+              "0.jpeg",
+              "1.jpeg",
+              "2.jpeg",
+              "4.jpeg",
+              "5.jpeg",
+              "6.jpeg",
+              "7.jpeg",
+              "blend.png",
+              "budget.jpg",
+              "built.jpg",
+              "corrupt.jpeg",
+              "dia.png",
+              "diag.png",
+              "exploded.jpg",
+              "field_2.png",
+              "field_22.png",
+              "field_25.png",
+              "field_26.png",
+              "field_3.png",
+              "field_4.png",
+              "field_5.png",
+              "field_6.png",
+              "field_7.png",
+              "field_8.png",
+              "field_9.png",
+              "int.jpeg",
+              "legal.jpg",
+              "plan.jpg",
+              "pro.jpeg",
+              "process.jpeg",
+              "ren.jpeg",
+              "site.jpeg",
+              "site2.png",
+              "sitee.png",
+              "students.jpeg"
             ],
             "videos": [],
             "pdfs": [],
             "embeds": [],
+            "htmls": [
+              "comm.html"
+            ],
             "children": []
           }
         ]
@@ -572,12 +597,14 @@
     "videos": [],
     "pdfs": [],
     "embeds": [],
+    "htmls": [],
     "children": [
       {
         "name": "designstudio",
         "path": "02_teaching/designstudio",
         "type": "folder",
         "images": [
+          "Screenshot 2025-08-06 204005.png",
           "Y2S1_SANTA (17).png",
           "Y2S1_SANTA (6).png",
           "Y2S1_SOMGENE (2).png",
@@ -598,7 +625,6 @@
           "most (14).jpg",
           "most (14).png",
           "most (15).jpg",
-          "most (15).png",
           "most (16).jpg",
           "most (16).png",
           "most (17).png",
@@ -642,12 +668,14 @@
           "ohm (6).png",
           "ohm (7).png",
           "tangmo_y2s1 (1).png",
-          "tangmo_y2s1 (2).png",
           "tangmo_y2s1 (3).png"
         ],
         "videos": [],
         "pdfs": [],
         "embeds": [],
+        "htmls": [
+          "studios.html"
+        ],
         "children": []
       },
       {
@@ -657,6 +685,8 @@
         "images": [
           "Screenshot 2025-02-24 015810.png",
           "Screenshot 2025-02-24 020739.png",
+          "Screenshot 2025-06-27 162620.png",
+          "Screenshot 2025-07-10 143946.png",
           "khaoyai_map.png",
           "khaoyai_wayfinding.png",
           "observationtower (1).png",
@@ -681,6 +711,9 @@
         ],
         "pdfs": [],
         "embeds": [],
+        "htmls": [
+          "khaoyai.html"
+        ],
         "children": []
       },
       {
@@ -694,12 +727,16 @@
         "videos": [],
         "pdfs": [],
         "embeds": [],
+        "htmls": [
+          "ws.html"
+        ],
         "children": [
           {
             "name": "kitbash",
             "path": "02_teaching/workshops/kitbash",
             "type": "folder",
             "images": [
+              "Screenshot 2026-03-03 130145.png",
               "catwalk.0058.png",
               "catwalk.0063.png",
               "catwalk.0069.png",
@@ -723,6 +760,7 @@
               "elv_0070.png",
               "elv_0099.png",
               "elv_0126.png",
+              "img1.png",
               "kitbashing (2).gif",
               "kitbashing2108.karmarendersettings.0100.png",
               "kitbashing2108.karmarendersettings.0101.png",
@@ -741,6 +779,39 @@
             "videos": [],
             "pdfs": [],
             "embeds": [],
+            "htmls": [],
+            "children": []
+          },
+          {
+            "name": "maps",
+            "path": "02_teaching/workshops/maps",
+            "type": "folder",
+            "images": [
+              "Screenshot 2024-08-27 195014.png",
+              "Screenshot 2024-09-04 224200.png",
+              "Screenshot 2024-09-29 031825.png",
+              "Screenshot 2025-02-24 015810.png",
+              "Screenshot 2026-02-01 185126.png",
+              "Screenshot 2026-02-01 185157.png",
+              "Screenshot 2026-02-01 185224.png",
+              "Screenshot 2026-02-01 185241.png",
+              "Screenshot 2026-02-01 185309.png",
+              "openstreetmap_houdiniLabs (1).jpg",
+              "openstreetmap_houdiniLabs (1).png",
+              "openstreetmap_houdiniLabs (2).jpg",
+              "openstreetmap_houdiniLabs (2).png",
+              "openstreetmap_houdiniLabs (3).png",
+              "openstreetmap_houdiniLabs (4).png",
+              "openstreetmap_houdiniLabs (5).png",
+              "openstreetmap_houdiniLabs (6).png",
+              "task-a_47.png"
+            ],
+            "videos": [],
+            "pdfs": [],
+            "embeds": [
+              "about.txt"
+            ],
+            "htmls": [],
             "children": []
           },
           {
@@ -763,28 +834,7 @@
             "embeds": [
               "about.txt"
             ],
-            "children": []
-          },
-          {
-            "name": "osm",
-            "path": "02_teaching/workshops/osm",
-            "type": "folder",
-            "images": [
-              "openstreetmap_houdiniLabs (1).jpg",
-              "openstreetmap_houdiniLabs (1).png",
-              "openstreetmap_houdiniLabs (2).jpg",
-              "openstreetmap_houdiniLabs (2).png",
-              "openstreetmap_houdiniLabs (3).png",
-              "openstreetmap_houdiniLabs (4).png",
-              "openstreetmap_houdiniLabs (5).png",
-              "openstreetmap_houdiniLabs (6).png",
-              "task-a_47.png"
-            ],
-            "videos": [],
-            "pdfs": [],
-            "embeds": [
-              "about.txt"
-            ],
+            "htmls": [],
             "children": []
           },
           {
@@ -792,6 +842,7 @@
             "path": "02_teaching/workshops/procedural",
             "type": "folder",
             "images": [
+              "Screenshot 2024-10-09 110420.png",
               "intro_procedural_year1 (1).gif",
               "intro_procedural_year1 (1).jpg",
               "output.gif",
@@ -808,6 +859,7 @@
             "embeds": [
               "about.txt"
             ],
+            "htmls": [],
             "children": []
           },
           {
@@ -863,11 +915,19 @@
               "Screenshot 2025-01-27 021953.png",
               "Screenshot 2025-01-27 022040.png",
               "Screenshot 2025-01-27 170849.png",
-              "Screenshot 2025-01-27 184649.png"
+              "Screenshot 2025-01-27 184649.png",
+              "students (1).png",
+              "students (2).png",
+              "students (3).png",
+              "students (4).png",
+              "students (5).png",
+              "students (6).png",
+              "students (7).png"
             ],
             "videos": [],
             "pdfs": [],
             "embeds": [],
+            "htmls": [],
             "children": []
           }
         ]
@@ -882,27 +942,21 @@
     "videos": [],
     "pdfs": [],
     "embeds": [],
+    "htmls": [],
     "children": [
       {
         "name": "a-shopping plague",
         "path": "03_earlierworks/a-shopping plague",
         "type": "folder",
-        "images": [
-          "commonresidentialblock.gif",
-          "mappingGenk.jpg",
-          "mosque_sledderlo.gif",
-          "objects_kitbash.gif",
-          "shopping2_genk.gif"
-        ],
-        "videos": [
-          "projecting-dataset.mp4"
-        ],
+        "images": [],
+        "videos": [],
         "pdfs": [],
         "embeds": [],
+        "htmls": [],
         "children": [
           {
-            "name": "a-Shopping Plague__genk_IncipientRaum",
-            "path": "03_earlierworks/a-shopping plague/a-Shopping Plague__genk_IncipientRaum",
+            "name": "a-Shopping Plague__genk",
+            "path": "03_earlierworks/a-shopping plague/a-Shopping Plague__genk",
             "type": "folder",
             "images": [
               "2023-05-22 (14).png",
@@ -983,6 +1037,31 @@
             "videos": [],
             "pdfs": [],
             "embeds": [],
+            "htmls": [
+              "shopping.html"
+            ],
+            "children": []
+          },
+          {
+            "name": "main",
+            "path": "03_earlierworks/a-shopping plague/main",
+            "type": "folder",
+            "images": [
+              "catalogue3.jpg",
+              "commonresidentialblock.gif",
+              "mappingGenk.jpg",
+              "mosque_sledderlo.gif",
+              "objects_kitbash.gif",
+              "shopping2_genk.gif"
+            ],
+            "videos": [
+              "projecting-dataset.mp4"
+            ],
+            "pdfs": [],
+            "embeds": [],
+            "htmls": [
+              "abstract_shopping.html"
+            ],
             "children": []
           }
         ]
@@ -995,6 +1074,9 @@
         "videos": [],
         "pdfs": [],
         "embeds": [],
+        "htmls": [
+          "info.html"
+        ],
         "children": [
           {
             "name": "MAA_istanbul",
@@ -1016,6 +1098,7 @@
             "videos": [],
             "pdfs": [],
             "embeds": [],
+            "htmls": [],
             "children": []
           },
           {
@@ -1041,6 +1124,7 @@
             "videos": [],
             "pdfs": [],
             "embeds": [],
+            "htmls": [],
             "children": []
           },
           {
@@ -1062,12 +1146,16 @@
               "comp_TR_Desert (5).png",
               "comp_TR_Desert (6).png",
               "dia.jpg",
+              "interiork12.jpg",
+              "intk12.jpg",
               "kolaj_revak.jpg",
+              "ofis.jpg",
               "sunset.jpg"
             ],
             "videos": [],
             "pdfs": [],
             "embeds": [],
+            "htmls": [],
             "children": []
           }
         ]
@@ -1076,10 +1164,23 @@
         "name": "collage",
         "path": "03_earlierworks/collage",
         "type": "folder",
-        "images": [],
+        "images": [
+          "1_vpm2ZDRaovs2qudmKtpEkw.jpeg",
+          "cepcephe.jpg",
+          "cephe112.jpg",
+          "dia5-3_\u00c7al\u0131\u015fma Y\u00fczeyi 1.jpg",
+          "dia5-noscale-sections_\u00c7al\u0131\u015fma Y\u00fczeyi 1.jpg",
+          "izo.jpg",
+          "kolaj2.jpg",
+          "section.jpg",
+          "t\u00fcmyap\u0131lar.jpg"
+        ],
         "videos": [],
         "pdfs": [],
         "embeds": [],
+        "htmls": [
+          "collage.html"
+        ],
         "children": [
           {
             "name": "archive",
@@ -1103,6 +1204,7 @@
             "videos": [],
             "pdfs": [],
             "embeds": [],
+            "htmls": [],
             "children": []
           },
           {
@@ -1122,6 +1224,7 @@
             "videos": [],
             "pdfs": [],
             "embeds": [],
+            "htmls": [],
             "children": []
           },
           {
@@ -1135,6 +1238,9 @@
               "0 (4).png",
               "0 (5).png",
               "0 (6).png",
+              "2-kolaj.jpg",
+              "7-fragman.jpg",
+              "7fragman2.jpg",
               "collage_ghent (1).jpg",
               "collage_ghent (2).jpg",
               "collage_ghent (3).jpg"
@@ -1142,6 +1248,7 @@
             "videos": [],
             "pdfs": [],
             "embeds": [],
+            "htmls": [],
             "children": []
           },
           {
@@ -1170,6 +1277,7 @@
             "videos": [],
             "pdfs": [],
             "embeds": [],
+            "htmls": [],
             "children": []
           }
         ]
@@ -1179,6 +1287,7 @@
         "path": "03_earlierworks/interior",
         "type": "folder",
         "images": [
+          "Screenshot 2024-10-14 152619.png",
           "ful3.jpg",
           "full2.jpg",
           "interior (1).gif",
@@ -1190,6 +1299,9 @@
         "videos": [],
         "pdfs": [],
         "embeds": [],
+        "htmls": [
+          "int.html"
+        ],
         "children": []
       },
       {
@@ -1197,15 +1309,20 @@
         "path": "03_earlierworks/land",
         "type": "folder",
         "images": [
+          "DENIZ_GUVENDI_A_speculative_low-latency_architecture_in_Bangkok,_parasitic_edge_91626d7e-5057-43f4-95d8-d9584d9ed69a.jpg",
           "DIA_Facade.jpg",
           "DIA_ghent.jpg",
           "DenderRiver_Arche.jpg",
           "DenderRiver_Floods_BE (2).jpg",
           "DenderRiver_Floods_BE.jpg",
           "Dender_imagine.png",
+          "Gemini_Generated_Image_5u6bt35u6bt35u6b.png",
+          "Gemini_Generated_Image_jkgyihjkgyihjkgy.jpg",
+          "Gemini_Generated_Image_mq4ofgmq4ofgmq4o.jpg",
+          "Gemini_Generated_Image_pmv1cwpmv1cwpmv1.jpg",
+          "WhatsApp Image 2025-06-03 at 17.33.29.jpeg",
           "climatic_ghent.jpg",
           "climatic_ghent2.jpg",
-          "climatic_ghent3.jpg",
           "comp_waterLand.jpg",
           "comp_waterTreatmentLND.jpg",
           "detail_waterTreatmentFacade.jpg",
@@ -1214,15 +1331,48 @@
           "floodablepark_denderriver_ninove.jpg",
           "floodablepark_denderriver_ninove2.jpg",
           "floodablepark_denderriver_ninove3.jpg",
-          "graduationBA_crane.jpg"
+          "graduationBA_crane.jpg",
+          "phase3 (2).png"
         ],
         "videos": [
           "realtimedata_ghent.mp4"
         ],
         "pdfs": [],
         "embeds": [],
+        "htmls": [
+          "clim.html"
+        ],
         "children": []
       }
     ]
+  },
+  {
+    "name": "04_web",
+    "path": "04_web",
+    "type": "folder",
+    "images": [
+      "Screenshot 2025-04-17 013553.png",
+      "Screenshot 2025-04-17 013610.png",
+      "Screenshot 2025-04-17 013800.png",
+      "Screenshot 2025-04-17 013931.png",
+      "Screenshot 2025-08-08 173921.png",
+      "denmark (1).png",
+      "denmark (2).png",
+      "denmark (3).png",
+      "denmark (4).png",
+      "denmark (5).png",
+      "denmark.png",
+      "femicide (2).png",
+      "femicide (3).png",
+      "femicide (4).png",
+      "femicide (5).png"
+    ],
+    "videos": [],
+    "pdfs": [],
+    "embeds": [],
+    "htmls": [
+      "webdesign.html"
+    ],
+    "children": []
   }
 ]

@@ -1,0 +1,55 @@
+/* titles: all heading levels, 10pt, no line */
+#overlayText h1, #overlayText h2, #overlayText h3,
+#overlayText h4, #overlayText h5, #overlayText h6,
+#overlayText .title,
+#overlayText h1 *, #overlayText h2 *, #overlayText h3 *,
+#overlayText h4 *, #overlayText h5 *, #overlayText h6 *,
+#overlayText .title * {
+  font-size: var(--pt-title-size) !important;
+  font-weight: var(--pt-title-weight) !important;
+  line-height: var(--pt-line-height) !important;
+}
+
+/* remove every kind of line inside the text box */
+#overlayText *,
+#overlayText *::before,
+#overlayText *::after {
+  border: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  background-image: none !important;
+  text-decoration: none !important;
+  outline: 0 !important;
+}
+#overlayText h1::before, #overlayText h1::after,
+#overlayText h2::before, #overlayText h2::after,
+#overlayText h3::before, #overlayText h3::after {
+  content: none !important;
+  display: none !important;
+}
+#overlayText hr { display: none !important; }
+/* website thumbnails: centered row, identical size */
+#overlayText .embeds {
+  display: flex;
+  justify-content: center;   /* centers the row */
+  align-items: flex-start;
+  flex-wrap: wrap;           /* wraps on narrow screens */
+  gap: 1em;
+  margin: 0 auto var(--pt-gap);
+}
+#overlayText .embeds a {
+  display: block;
+  width: 280px;              /* change for bigger or smaller cards */
+  text-decoration: none;
+}
+#overlayText .embeds img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;       /* same height for all, whatever the source image */
+  object-fit: cover;         /* crops to fit instead of stretching */
+}
+#overlayText .embeds span {
+  display: block;
+  margin-top: .4em;
+  text-align: center;
+}

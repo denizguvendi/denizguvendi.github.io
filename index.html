@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Deniz Güvendi – Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;200;300;400;700&display=swap" rel="stylesheet">
   <style>
     * {
       margin: 0;
@@ -13,7 +14,7 @@
     }
 
     body {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: 'Roboto Mono', monospace;
       background: #000;
       color: #fff;
     }
@@ -47,7 +48,7 @@
     }
 
     h2 {
-      border-bottom: 1px solid #111;
+      border-bottom: 1px solid #333;
       padding-bottom: 0.5rem;
       margin-bottom: 1rem;
     }
@@ -58,7 +59,7 @@
       justify-content: center;
       align-items: center;
       gap: 0.5rem;
-      border-bottom: 1px solid #111;
+      border-bottom: 1px solid #333;
     }
 
     #sortControls label {
@@ -88,35 +89,20 @@
       padding-bottom: 1.0rem;
     }
 
-    .gallery-main {
-      grid-template-columns: repeat(auto-fill, minmax(10%, 1fr));
-    }
-
-    .gallery-sub-1 {
-      grid-template-columns: repeat(auto-fill, minmax(12%, 1fr));
-    }
-
-    .gallery-sub-2 {
-      grid-template-columns: repeat(auto-fill, minmax(15%, 1fr));
-    }
+    /* column width scales with the screen but never gets tiny: phone ≈ 2 columns, iPad ≈ 4–5, desktop ≈ as before */
+    .gallery-main  { grid-template-columns: repeat(auto-fill, minmax(clamp(150px, 10vw, 280px), 1fr)); }
+    .gallery-sub-1 { grid-template-columns: repeat(auto-fill, minmax(clamp(155px, 12vw, 320px), 1fr)); }
+    .gallery-sub-2 { grid-template-columns: repeat(auto-fill, minmax(clamp(160px, 15vw, 360px), 1fr)); }
 
     @media (max-width: 768px) {
-      .gallery {
-        gap: 0.3rem;
-      }
-      .gallery-main {
-        grid-template-columns: repeat(auto-fill, minmax(45%, 1fr));
-      }
-      .gallery-sub-1 {
-        grid-template-columns: repeat(auto-fill, minmax(45%, 1fr));
-      }
-      .gallery-sub-2 {
-        grid-template-columns: repeat(auto-fill, minmax(45%, 1fr));
-      }
+      .gallery { gap: 0.3rem; }
+      main { padding: 1.2rem .6rem; }
+      header { padding: 1.4rem .6rem; }
     }
+    html { -webkit-text-size-adjust: 100%; }
 
     .project-card {
-      background: #111;
+      background: #ac6161;
       overflow: visible;
       width: 100%;
       aspect-ratio: 1 / 1;
@@ -141,7 +127,7 @@
 
     .project-card h3 {
       text-align: left;
-      font-size: 1.0rem;
+      font-size: clamp(.72rem, 1.05vw, 1rem);
       padding: 0.0rem;
       color: #ffffffde;
       mix-blend-mode: difference;
@@ -150,19 +136,22 @@
       bottom: 0;
     }
 
-    @media (max-width: 768px) {
-      .project-card h3 {
-        font-size: 0.6rem;
-      }
-    }
 
+    /* like count on the thumbnails: same liquid-glass look as the buttons (see draw.js) */
     .like-badge {
       position: absolute;
       top: 0.5rem;
       right: 0.5rem;
-      background: rgba(0,0,0,0.7);
-      padding: 0.25rem 0.5rem;
-      font-size: 0.75rem;
+      padding: 0.2rem 0.65rem;
+      font-size: clamp(.68rem, .9vw, .8rem);
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0,0,0,.6);
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255,255,255,.13), rgba(255,255,255,.015)), rgba(0,0,0,.04);
+      -webkit-backdrop-filter: blur(10px) saturate(1.7);
+      backdrop-filter: blur(10px) saturate(1.7);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.4), inset 0 -1px 0 rgba(255,255,255,.08),
+                  inset 0 0 12px rgba(255,255,255,.05), 0 6px 20px rgba(0,0,0,.22);
     }
 
     #back-btn-wrapper {
@@ -184,7 +173,7 @@
       display:none;
       position:fixed;
       top:0; left:0;
-      width:100vw; height:100vh;
+      width:100vw; height:100vh; height:100dvh;
       background:rgba(0,0,0,0.9);
       z-index:9999;
       justify-content:center;
@@ -207,22 +196,52 @@
     #overlayPrev { left:2vw; }
     #overlayNext { right:2vw; }
 
-    #overlayImg {
+    /* when project text is shown, --reserve (set by JS) keeps the image clear of it */
+    #imageOverlay { --reserve: 0px; padding-bottom: var(--reserve); transition: padding-bottom .2s; }
+    #overlayStage {
+      position:relative;
+      display:flex;
       max-width:90vw;
-      max-height:90vh;
+      max-height:min(82vh, calc(100dvh - var(--reserve) - 4vh));
       border-radius:1em;
+      overflow:hidden;
+    }
+    #overlayImg {
+      display:block;
+      max-width:90vw;
+      max-height:min(82vh, calc(100dvh - var(--reserve) - 4vh));
       cursor:pointer;
     }
+    /* project text: fixed to the bottom of the screen on the dark backdrop, always white.
+       Font / size / weight live in project-text.css */
+    #overlayText {
+      position:absolute;
+      left:3vw;
+      right:calc(3vw + 170px);            /* leaves room for the like button */
+      bottom:max(2vh, env(safe-area-inset-bottom));
+      max-height:38vh;
+      overflow:auto;
+      color:#fff;
+      display:none;
+      scrollbar-width:thin;
+      scrollbar-color:#555 transparent;
+    }
+    @media (max-width: 700px) {            /* phones: text sits just above the like button */
+      #overlayText { right:3vw; bottom:calc(max(2vh, env(safe-area-inset-bottom)) + 3.6rem); max-height:30vh; }
+    }
+    #overlayText *{color:inherit;background:none}
+    #overlayText a{text-decoration:underline}
+    #overlayText .ptext-block + .ptext-block{margin-top:1.2em}
 
     #likeBtn {
       position:absolute;
-      bottom:10vh;
-      right:5vw;
+      bottom:max(2vh, env(safe-area-inset-bottom));
+      right:3vw;
       padding:0.5rem 1rem;
       background:none;
       border:2px solid #fff;
       color:#fff;
-      font-family:'JetBrains Mono',monospace;
+      font-family:'Roboto Mono',monospace;
       font-weight:bold;
       font-size:1rem;
       cursor:pointer;
@@ -230,18 +249,18 @@
     }
 
     #likeBtn:hover {
-      background:#111;
+      background:#ffffff20;
       color:#fff;
     }
 
     #about {
       margin-top:1rem;
-      background:#0000002d;
+      background:#18181800;
       color:#fff;
     }
 
     #about h2 {
-      border-bottom: 1px solid #111;
+      border-bottom: 1px solid #222;
     }
 
     #about p {
@@ -249,6 +268,7 @@
       font-size:1.0em;
     }
   </style>
+  <link rel="stylesheet" href="project-text.css">
 </head>
 <body>
   <header>
@@ -259,16 +279,16 @@
   </header>
 
   <div id="sortControls">
-    <label for="sortSelect">sort images</label>
+    <label for="sortSelect">Sort:</label>
     <select id="sortSelect">
-      <option value="default" selected>random</option>
-      <option value="likes">likes</option>
-      <option value="luminance">brightness</option>
-      <option value="red-blue">red to blue</option>
-      <option value="blue-red">blue to red</option>
-      <option value="green-blue">green to blue</option>
-      <option value="blue-green">blue to green</option>
-      <option value="size">file size</option>
+      <option value="default" selected>Default</option>
+      <option value="likes">Likes</option>
+      <option value="luminance">Brightness</option>
+      <option value="red-blue">Red → Blue</option>
+      <option value="blue-red">Blue → Red</option>
+      <option value="green-blue">Green → Blue</option>
+      <option value="blue-green">Blue → Green</option>
+      <option value="size">File size</option>
     </select>
   </div>
 
@@ -296,9 +316,12 @@ graduation Istanbul Technical University BSc.Architecture 2019, KU Leuven MSc.Ar
 
   <div id="imageOverlay">
     <button id="overlayPrev">&#8592;</button>
-    <img id="overlayImg" src="" alt="Image Preview">
+    <div id="overlayStage">
+      <img id="overlayImg" src="" alt="Image Preview">
+    </div>
+    <div id="overlayText"></div>
     <button id="overlayNext">&#8594;</button>
-    <button id="likeBtn">❤️ LIKE (0)</button>
+    <button id="likeBtn">♡ LIKE 0</button>
   </div>
 
   <script>
@@ -322,7 +345,12 @@ graduation Istanbul Technical University BSc.Architecture 2019, KU Leuven MSc.Ar
               const img = entry.target;
               if (img.dataset.src) {
                 img.decoding = 'async';
-                img.onload = img.onerror = () => img.classList.add('loaded');
+                img.onload = () => img.classList.add('loaded');
+                img.onerror = () => {                     // thumbnail missing -> fall back to the original image
+                  const key = img.closest('.project-card')?.dataset.key;
+                  if (key && !img.dataset.tried) { img.dataset.tried = '1'; img.src = key; }
+                  else img.classList.add('loaded');
+                };
                 img.src = img.dataset.src;
                 img.removeAttribute('data-src');
                 imageObserver.unobserve(img);
@@ -410,7 +438,7 @@ graduation Istanbul Technical University BSc.Architecture 2019, KU Leuven MSc.Ar
         if (n <= 0) return;
         let b = c.querySelector('.like-badge');
         if (!b) { b = document.createElement('div'); b.className = 'like-badge'; c.appendChild(b); }
-        b.textContent = '❤️ ' + n;
+        b.textContent = '♡ ' + n;
       });
     }
 
@@ -519,7 +547,7 @@ graduation Istanbul Technical University BSc.Architecture 2019, KU Leuven MSc.Ar
         card.innerHTML = `
           <img data-src="${thumbOf(cardData.src)}" alt="">
           <h3>${cardData.folderName.replace(/[-_]/g, " ")}</h3>
-          ${likeCount > 0 ? `<div class="like-badge">❤️ ${likeCount}</div>` : ''}
+          ${likeCount > 0 ? `<div class="like-badge">♡ ${likeCount}</div>` : ''}
         `;
         card.onclick = () => showImageModal(cardData.src, cardData.img, cardData.imageList, cardData.index);
         gallery.appendChild(card);
@@ -608,7 +636,7 @@ graduation Istanbul Technical University BSc.Architecture 2019, KU Leuven MSc.Ar
         card.innerHTML = `
           <img data-src="${thumbOf(imgData.src)}" alt="">
           <h3>${imgData.folderName.replace(/[-_]/g, " ")}</h3>
-          ${likeCount > 0 ? `<div class="like-badge">❤️ ${likeCount}</div>` : ''}
+          ${likeCount > 0 ? `<div class="like-badge">♡ ${likeCount}</div>` : ''}
         `;
         card.onclick = () => showImageModal(imgData.src, imgData.img, imgData.imageList, imgData.index);
         gallery.appendChild(card);
@@ -624,12 +652,74 @@ graduation Istanbul Technical University BSc.Architecture 2019, KU Leuven MSc.Ar
     function showImageModal(src, alt, imageList, currentIndex) {
       overlayImages = imageList || [src];
       overlayCurrentIndex = (typeof currentIndex === 'number') ? currentIndex : 0;
-      document.getElementById('overlayImg').src = overlayImages[overlayCurrentIndex];
-      currentImagePath = overlayImages[overlayCurrentIndex];
       document.getElementById('imageOverlay').style.display = "flex";
+      showOverlayImage();
+    }
+
+    // ---- overlay image + the folder's .html text, in white or black depending on the image ----
+    const folderHtmlCache = new Map();
+    const overlayEl = () => document.getElementById('overlayImg'), textEl = () => document.getElementById('overlayText');
+
+    function showOverlayImage() {
+      const src = overlayImages[overlayCurrentIndex];
+      currentImagePath = src;
+      const img = overlayEl();
+      img.src = src;
       updateOverlayNav();
       updateLikeButton();
+      loadFolderText(src);
     }
+
+    // ---- which .html files belong to an image ----
+    //  1. an .html with the same name as the image (cat.jpg -> cat.html) = text for that picture only
+    //  2. otherwise every .html in the image's folder (the ones not named after a picture)
+    //  3. if the folder has none and INHERIT_HTML is true, the nearest parent folder that has some
+    const INHERIT_HTML = true;
+    const stemOf = f => f.replace(/\.[^.]+$/, '').toLowerCase();
+    function htmlFilesFor(src) {
+      let dir = src.substring(0, src.lastIndexOf('/'));
+      const stem = stemOf(src.substring(dir.length + 1));
+      const own = (allProjects.find(p => 'projects/' + p.path === dir)?.htmls || []).filter(f => stemOf(f) === stem);
+      if (own.length) return own.map(f => `${dir}/${f}`);
+      while (dir.startsWith('projects/')) {
+        const node = allProjects.find(p => 'projects/' + p.path === dir);
+        const imgStems = new Set((node?.images || []).map(stemOf));
+        const files = (node?.htmls || []).filter(f => !imgStems.has(stemOf(f)));
+        if (files.length) return files.map(f => `${dir}/${f}`);
+        if (!INHERIT_HTML) break;
+        dir = dir.substring(0, dir.lastIndexOf('/'));
+      }
+      return [];
+    }
+
+    async function loadFolderText(src) {
+      const box = textEl(); box.style.display = 'none'; box.innerHTML = '';
+      const files = htmlFilesFor(src);
+      console.log('project text for', src, '->', files);      // check in DevTools (F12) which .html was picked
+      if (!files.length) { adaptOverlayText(); return; }
+      const key = files.join('|');
+      if (!folderHtmlCache.has(key)) {
+        folderHtmlCache.set(key, Promise.all(files.map(f =>
+          fetch(f, { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').catch(() => ''))).then(parts => parts.map(t => {
+            const doc = new DOMParser().parseFromString(t, 'text/html');
+            doc.querySelectorAll('script').forEach(n => n.remove());
+            return doc.body.innerHTML.trim() ? `<div class="ptext-block">${doc.body.innerHTML}</div>` : '';
+          }).join('')));
+      }
+      const html = await folderHtmlCache.get(key);
+      if (src !== currentImagePath) return;                       // user already moved on
+      if (!html.trim()) { adaptOverlayText(); return; }
+      box.innerHTML = html; box.style.display = 'block'; box.scrollTop = 0;
+      adaptOverlayText();
+    }
+
+    // keep the image clear of the text: reserve the space the text box takes at the bottom
+    function adaptOverlayText() {
+      const box = textEl(), ov = document.getElementById('imageOverlay');
+      const need = box.style.display === 'none' ? 0 : Math.ceil(innerHeight - box.getBoundingClientRect().top + 12);
+      ov.style.setProperty('--reserve', need + 'px');
+    }
+    window.addEventListener('resize', adaptOverlayText);
 
     // Update overlay navigation
     function updateOverlayNav() {
@@ -640,7 +730,7 @@ graduation Istanbul Technical University BSc.Architecture 2019, KU Leuven MSc.Ar
     // Update like button
     function updateLikeButton() {
       const likeCount = getLikes(currentImagePath);
-      document.getElementById('likeBtn').textContent = `❤️ LIKE (${likeCount})`;
+      document.getElementById('likeBtn').textContent = `♡ LIKE (${likeCount})`;
     }
 
     // Add or remove back button
@@ -713,10 +803,7 @@ graduation Istanbul Technical University BSc.Architecture 2019, KU Leuven MSc.Ar
       e.stopPropagation();
       if (overlayCurrentIndex > 0) {
         overlayCurrentIndex--;
-        document.getElementById('overlayImg').src = overlayImages[overlayCurrentIndex];
-        currentImagePath = overlayImages[overlayCurrentIndex];
-        updateOverlayNav();
-        updateLikeButton();
+        showOverlayImage();
       }
     };
 
@@ -724,10 +811,7 @@ graduation Istanbul Technical University BSc.Architecture 2019, KU Leuven MSc.Ar
       e.stopPropagation();
       if (overlayCurrentIndex < overlayImages.length - 1) {
         overlayCurrentIndex++;
-        document.getElementById('overlayImg').src = overlayImages[overlayCurrentIndex];
-        currentImagePath = overlayImages[overlayCurrentIndex];
-        updateOverlayNav();
-        updateLikeButton();
+        showOverlayImage();
       }
     };
 
@@ -735,6 +819,7 @@ graduation Istanbul Technical University BSc.Architecture 2019, KU Leuven MSc.Ar
       if (e.target === this) {
         this.style.display = "none";
         document.getElementById('overlayImg').src = '';
+        textEl().style.display = 'none';
         overlayImages = [];
       }
     };
