@@ -945,6 +945,35 @@
     "htmls": [],
     "children": [
       {
+        "name": "04_web",
+        "path": "03_earlierworks/04_web",
+        "type": "folder",
+        "images": [
+          "Screenshot 2025-04-17 013553.png",
+          "Screenshot 2025-04-17 013610.png",
+          "Screenshot 2025-04-17 013800.png",
+          "Screenshot 2025-04-17 013931.png",
+          "Screenshot 2025-08-08 173921.png",
+          "denmark (1).png",
+          "denmark (2).png",
+          "denmark (3).png",
+          "denmark (4).png",
+          "denmark (5).png",
+          "denmark.png",
+          "femicide (2).png",
+          "femicide (3).png",
+          "femicide (4).png",
+          "femicide (5).png"
+        ],
+        "videos": [],
+        "pdfs": [],
+        "embeds": [],
+        "htmls": [
+          "webdesign.html"
+        ],
+        "children": []
+      },
+      {
         "name": "a-shopping plague",
         "path": "03_earlierworks/a-shopping plague",
         "type": "folder",
@@ -1345,34 +1374,5 @@
         "children": []
       }
     ]
-  },
-  {
-    "name": "04_web",
-    "path": "04_web",
-    "type": "folder",
-    "images": [
-      "Screenshot 2025-04-17 013553.png",
-      "Screenshot 2025-04-17 013610.png",
-      "Screenshot 2025-04-17 013800.png",
-      "Screenshot 2025-04-17 013931.png",
-      "Screenshot 2025-08-08 173921.png",
-      "denmark (1).png",
-      "denmark (2).png",
-      "denmark (3).png",
-      "denmark (4).png",
-      "denmark (5).png",
-      "denmark.png",
-      "femicide (2).png",
-      "femicide (3).png",
-      "femicide (4).png",
-      "femicide (5).png"
-    ],
-    "videos": [],
-    "pdfs": [],
-    "embeds": [],
-    "htmls": [
-      "webdesign.html"
-    ],
-    "children": []
   }
 ]
