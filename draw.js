@@ -1,38 +1,57 @@
 /* DRAW MODE for the portfolio.
-   Freezes the images currently on screen on a black canvas; MOVE (button / SPACE) slides them
-   along X, then Y, then stops, and because nothing is erased they leave trails = a drawing.
-   SCREENSHOT downloads the canvas as PNG. EXIT returns to the normal scrolling page.
-   Needs nothing but this file + <script src="draw.js"></script> before </body>. */
+   - The page you were looking at stays visible (frozen) behind a transparent canvas.
+   - The images on screen become sprites. HOLD Move (button or SPACE) and they slide, leaving trails.
+     Every new hold switches direction: → X, then ↓ Y, then → X ...
+   - NAMES toggles the folder name of every image. NEW IMAGES adds a fresh set on top of your drawing.
+   - RESET wipes the drawing. SCREENSHOT downloads page + drawing as PNG. EXIT returns to the page.
+   Install: put next to index.html and add <script src="draw.js"></script> before </body>. */
 (() => {
   'use strict';
   const MAX_SPRITES = 12, SPEED = 1.8;
-  let on = false, mx = false, my = false, sprites = [], raf = 0, last = 0;
+  let on = false, mx = false, my = false, holding = false, nextAxis = 'x', showNames = false;
+  let sprites = [], raf = 0, last = 0, bg = null;
   let W = 0, H = 0, lastW = innerWidth, lastH = innerHeight;
-  let canvas, ctx, overlay, guide, moveBtn, flash;
 
   // ---------- UI ----------
   const css = document.createElement('style');
   css.textContent = `
     #drawBtn{background:#111;color:#aaa;border:none;padding:.3rem .8rem;font-family:inherit;font-size:.9rem;cursor:pointer}
     #drawBtn:hover{color:#fff}
-    #drawOverlay{position:fixed;inset:0;z-index:10000;background:#000;touch-action:none;overscroll-behavior:contain;
+    #drawOverlay{position:fixed;inset:0;z-index:10000;background:transparent;touch-action:none;overscroll-behavior:contain;
       user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
     #drawOverlay[hidden]{display:none}
     #drawCanvas{display:block;width:100%;height:100%}
-    #drawDock{position:absolute;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
-      max-width:96vw;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:8px 10px;
-      background:rgba(0,0,0,.78);border-radius:8px}
-    .dBtn{background:#1c1c1c;color:#ddd;border:none;padding:7px 11px;border-radius:4px;cursor:pointer;
-      font-family:'Roboto Mono',monospace;font-size:12px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-    .dBtn:hover{background:#333;color:#fff}
-    .dBtn.active{background:#fff;color:#000;font-weight:700}
+    #drawLabels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+    .dLabel{position:absolute;left:0;top:0;white-space:nowrap;color:#fff;font:11px 'Roboto Mono',monospace;
+      text-shadow:0 1px 3px rgba(0,0,0,.6);padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.28);
+      -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);will-change:transform}
+    #drawDock{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+      max-width:96vw;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+    /* liquid glass: see-through, blurred backdrop, light edge, soft shadow */
+    .dBtn,#drawGuide{
+      background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.05)),rgba(20,20,20,.16);
+      -webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),
+                 inset 0 0 14px rgba(255,255,255,.08),0 6px 22px rgba(0,0,0,.35)}
+    .dBtn{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);border:none;padding:9px 16px;border-radius:999px;cursor:pointer;
+      font-family:'Roboto Mono',monospace;font-size:12px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+      transition:background .2s,transform .15s}
+    .dBtn:hover{background:linear-gradient(135deg,rgba(255,255,255,.4),rgba(255,255,255,.12)),rgba(20,20,20,.1)}
+    .dBtn:active{transform:scale(.96)}
+    .dBtn.active{background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(255,255,255,.3)),rgba(255,255,255,.1);
+      color:#000;text-shadow:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 22px rgba(255,255,255,.45),0 6px 22px rgba(0,0,0,.3)}
+    #dMove,#dGuideMove{touch-action:none;min-width:182px}
+    #dHelp{width:36px;padding:9px 0}
     #drawGuide{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(92vw,400px);
-      background:rgba(0,0,0,.88);color:#ddd;padding:18px;text-align:center;font:13px/1.55 'Roboto Mono',monospace}
+      border-radius:26px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);padding:20px;text-align:center;
+      font:13px/1.55 'Roboto Mono',monospace;transition:opacity .3s}
+    #drawGuide.fade{opacity:0;pointer-events:none}
+    #drawGuide .dBtn{margin-top:4px}
     #drawGuide[hidden]{display:none}
-    #drawGuide b{display:block;letter-spacing:.15em;margin-bottom:8px;color:#fff}
+    #drawGuide b{display:block;letter-spacing:.15em;margin-bottom:8px}
     #drawGuide p{margin-bottom:8px}
     #drawFlash{position:absolute;inset:0;background:#fff;opacity:0;transition:opacity .25s;pointer-events:none}
-    @media (pointer:coarse){.dBtn{padding:11px 13px;font-size:13px}}`;
+    @media (pointer:coarse){.dBtn{padding:12px 16px;font-size:13px}#dHelp{width:44px}}`;
   document.head.appendChild(css);
 
   const btn = document.createElement('button');
@@ -41,57 +60,106 @@
   if (bar) bar.appendChild(btn);
   else { btn.style.cssText += ';position:fixed;top:12px;right:12px;z-index:900'; document.body.appendChild(btn); }
 
-  overlay = document.createElement('div');
+  const overlay = document.createElement('div');
   overlay.id = 'drawOverlay'; overlay.hidden = true;
   overlay.innerHTML = `
     <canvas id="drawCanvas"></canvas>
+    <div id="drawLabels"></div>
     <div id="drawGuide"><b>DRAW MODE</b>
-      <p>The images on screen are frozen. Press MOVE (or SPACE) and they slide across the screen leaving trails.</p>
-      <p>Each press changes direction: → X, then ↓ Y, then stop.</p>
-      <p>SCREENSHOT saves your drawing as a PNG. NEW IMAGES (R) deals a fresh set. EXIT goes back to the page.</p>
-      <button class="dBtn" id="dGuideMove">Move (SPACE)</button></div>
+      <p>The page is frozen behind your drawing. HOLD MOVE (or hold SPACE) and the images on screen slide and leave trails.</p>
+      <p>Every new hold switches direction: → X, then ↓ Y, then → X again.</p>
+      <p>NAMES shows folder names. NEW IMAGES adds a fresh set on top. RESET wipes the drawing. SCREENSHOT saves a PNG. EXIT returns to the page.</p>
+      <button class="dBtn" id="dGuideMove">Hold to move (SPACE)</button></div>
     <div id="drawDock">
-      <button class="dBtn" id="dMove">Move (SPACE)</button>
+      <button class="dBtn" id="dMove">Hold to move (SPACE)</button>
       <button class="dBtn" id="dNew">New images (R)</button>
+      <button class="dBtn" id="dNames">Names (N)</button>
+      <button class="dBtn" id="dReset">Reset (C)</button>
       <button class="dBtn" id="dShot">Screenshot (S)</button>
       <button class="dBtn" id="dHelp" title="Show guide">?</button>
       <button class="dBtn" id="dExit">Exit (ESC)</button>
     </div>
     <div id="drawFlash"></div>`;
   document.body.appendChild(overlay);
-  canvas = overlay.querySelector('#drawCanvas');
-  ctx = canvas.getContext('2d');
-  guide = overlay.querySelector('#drawGuide');
-  moveBtn = overlay.querySelector('#dMove');
-  flash = overlay.querySelector('#drawFlash');
+  const $ = id => overlay.querySelector(id);
+  const canvas = $('#drawCanvas'), ctx = canvas.getContext('2d'), guide = $('#drawGuide'),
+        moveBtn = $('#dMove'), flash = $('#drawFlash'), labelsBox = $('#drawLabels'), namesBtn = $('#dNames');
 
   // ---------- helpers ----------
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const thumb = src => (typeof thumbOf === 'function' ? thumbOf(src) : src);
   const speedOf = () => (0.5 + Math.random()) * SPEED * (Math.random() < .5 ? -1 : 1);
-  const mk = (img, x, y, w, h) => ({ img, x, y, w, h, vx: speedOf(), vy: speedOf() });
+  const dprNow = () => Math.min(devicePixelRatio || 1, 2);
 
-  function loadImg(src) {
-    return new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+  function folderOf(src) {                       // ".../04_arch/x.png" -> "04 arch"
+    let p = src;
+    try { p = decodeURIComponent(new URL(src, location.href).pathname); } catch (e) {}
+    const seg = p.split('/').filter(Boolean), i = seg.findIndex(s => s === 'thumbs' || s === 'projects');
+    const dir = seg.slice(i + 1, -1);
+    return (dir[dir.length - 1] || '').replace(/[-_]/g, ' ');
+  }
+  const mk = (img, x, y, w, h, src) =>
+    ({ img, x, y, w, h, hx: x, hy: y, vx: speedOf(), vy: speedOf(), folder: folderOf(src), el: null });
+
+  const loadImg = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+
+  function cover(c, img, x, y, w, h) {           // object-fit: cover, like the grid cards
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    if (!iw || !ih) return;
+    const k = Math.max(w / iw, h / ih), sw = w / k, sh = h / k;
+    c.drawImage(img, (iw - sw) / 2, (ih - sh) / 2, sw, sh, x, y, w, h);
   }
 
   function setupCanvas() {
     W = innerWidth; H = innerHeight; lastW = W; lastH = H;
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const dpr = dprNow();
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.imageSmoothingQuality = 'high';
   }
-
-  function drawSprite(s) {                       // object-fit: cover, like the grid cards
-    const iw = s.img.naturalWidth, ih = s.img.naturalHeight;
-    if (!iw || !ih) return;
-    const k = Math.max(s.w / iw, s.h / ih), sw = s.w / k, sh = s.h / k;
-    ctx.drawImage(s.img, (iw - sw) / 2, (ih - sh) / 2, sw, sh, s.x, s.y, s.w, s.h);
+  function paint(clear) {                        // canvas is transparent: the page shows through
+    if (clear) ctx.clearRect(0, 0, W, H);
+    sprites.forEach(s => cover(ctx, s.img, s.x, s.y, s.w, s.h));
   }
-  function paint(clear) {
-    if (clear) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); }
-    sprites.forEach(drawSprite);
+
+  // ---------- frozen page snapshot (used for the screenshot) ----------
+  function drawText(c, el) {
+    const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+    if (r.width < 2 || r.height < 2 || r.bottom < 0 || r.top > innerHeight || cs.visibility === 'hidden') return;
+    const txt = (el.id === 'sortSelect' ? (el.selectedOptions[0] || {}).text : el.textContent || '').trim();
+    if (!txt) return;
+    if (cs.backgroundColor !== 'rgba(0, 0, 0, 0)') { c.fillStyle = cs.backgroundColor; c.fillRect(r.left, r.top, r.width, r.height); }
+    const fs = parseFloat(cs.fontSize) || 12, lh = parseFloat(cs.lineHeight) || fs * 1.25;
+    const pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0, pt = parseFloat(cs.paddingTop) || 0;
+    const w = r.width - pl - pr, al = cs.textAlign;
+    c.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    c.fillStyle = cs.color; c.textBaseline = 'top';
+    c.textAlign = al === 'center' ? 'center' : (al === 'right' || al === 'end') ? 'right' : 'left';
+    const x = al === 'center' ? r.left + pl + w / 2 : c.textAlign === 'right' ? r.right - pr : r.left + pl;
+    let line = '', y = r.top + pt;
+    c.save(); c.beginPath(); c.rect(r.left, r.top, r.width, r.height); c.clip();
+    txt.split(/\s+/).forEach(word => {
+      const t = line ? line + ' ' + word : word;
+      if (line && c.measureText(t).width > w) { c.fillText(line, x, y); y += lh; line = word; } else line = t;
+    });
+    c.fillText(line, x, y); c.restore();
+  }
+  function snapshotPage() {
+    const dpr = dprNow();
+    bg = document.createElement('canvas');
+    bg.width = Math.round(innerWidth * dpr); bg.height = Math.round(innerHeight * dpr);
+    const c = bg.getContext('2d');
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.fillStyle = getComputedStyle(document.body).backgroundColor || '#000';
+    c.fillRect(0, 0, innerWidth, innerHeight);
+    document.querySelectorAll('#gallery .project-card img').forEach(img => {
+      if (!img.complete || !img.naturalWidth) return;
+      const r = img.getBoundingClientRect();
+      if (r.width < 2 || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) return;
+      cover(c, img, r.left, r.top, r.width, r.height);
+    });
+    document.querySelectorAll('header h1, header p, #aboutBtn, #sortControls label, #sortSelect, #gallery h3, .like-badge')
+      .forEach(el => drawText(c, el));
   }
 
   // ---------- picking images ----------
@@ -101,11 +169,10 @@
       if (!img.complete || !img.naturalWidth) return;
       const r = img.getBoundingClientRect();
       if (r.width < 30 || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) return;
-      out.push(mk(img, r.left, r.top, r.width, r.height));
+      out.push(mk(img, r.left, r.top, r.width, r.height, img.currentSrc || img.src));
     });
     return shuffle(out).slice(0, MAX_SPRITES);
   }
-
   async function randomSprites() {               // fresh set from the whole portfolio
     const pool = [];
     if (typeof allProjects !== 'undefined')
@@ -114,21 +181,43 @@
     const size = Math.max(110, Math.min(240, Math.min(innerWidth, innerHeight) * 0.3));
     const out = [];
     for (let i = 0; i < pool.length && out.length < MAX_SPRITES; i += MAX_SPRITES) {
-      const batch = await Promise.all(pool.slice(i, i + MAX_SPRITES - out.length).map(p => loadImg(thumb(p))));
-      batch.forEach(im => {
+      const part = pool.slice(i, i + MAX_SPRITES - out.length);
+      const ims = await Promise.all(part.map(p => loadImg(thumb(p))));
+      ims.forEach((im, k) => {
         if (!im || out.length >= MAX_SPRITES) return;
         const a = im.naturalWidth / im.naturalHeight, w = a >= 1 ? size : size * a, h = a >= 1 ? size / a : size;
         out.push(mk(im, innerWidth / 2 + (Math.random() - .5) * innerWidth * .72 - w / 2,
-                        innerHeight / 2 + (Math.random() - .5) * innerHeight * .72 - h / 2, w, h));
+                        innerHeight / 2 + (Math.random() - .5) * innerHeight * .72 - h / 2, w, h, part[k]));
       });
     }
     return out;
   }
 
-  // ---------- movement ----------
+  // ---------- folder-name labels ----------
+  function buildLabels() {
+    labelsBox.innerHTML = '';
+    sprites.forEach(s => {
+      s.el = null;
+      if (!showNames || !s.folder) return;
+      s.el = document.createElement('div'); s.el.className = 'dLabel'; s.el.textContent = s.folder;
+      labelsBox.appendChild(s.el);
+    });
+    syncLabels();
+  }
+  function syncLabels() {
+    if (!showNames) return;
+    sprites.forEach(s => {
+      if (!s.el) return;
+      const x = Math.max(50, Math.min(W - 50, s.x + s.w / 2)), y = Math.max(26, Math.min(H - 60, s.y + s.h - 8));
+      s.el.style.transform = `translate(${x}px,${y}px) translate(-50%,-100%)`;
+    });
+  }
+
+  // ---------- movement: HOLD to move ----------
   function updateMoveLabel() {
-    moveBtn.textContent = mx ? 'Moving → X (SPACE)' : my ? 'Moving ↓ Y (SPACE)' : 'Move (SPACE)';
-    moveBtn.classList.toggle('active', mx || my);
+    const t = !holding ? 'Hold to move (SPACE)' : mx ? 'Moving → X' : 'Moving ↓ Y';
+    moveBtn.textContent = t; $('#dGuideMove').textContent = t;
+    moveBtn.classList.toggle('active', holding); $('#dGuideMove').classList.toggle('active', holding);
   }
   function tick(now) {
     raf = requestAnimationFrame(tick);
@@ -137,42 +226,71 @@
       if (mx) { s.x += s.vx * dt; if (s.x > W) s.x = -s.w; else if (s.x < -s.w) s.x = W; }
       if (my) { s.y += s.vy * dt; if (s.y > H) s.y = -s.h; else if (s.y < -s.h) s.y = H; }
     });
-    paint(false);                                // no clearing = trails
+    paint(false);                                // never erased = trails
+    syncLabels();
   }
-  function cycleMove() {
-    if (!mx && !my) mx = true; else if (mx) { mx = false; my = true; } else my = false;
-    guide.hidden = true;
+  function startMove() {
+    if (holding || !on) return;
+    holding = true;
+    if (nextAxis === 'x') mx = true; else my = true;
+    nextAxis = nextAxis === 'x' ? 'y' : 'x';     // next hold goes the other way
+    guide.classList.add('fade');
     updateMoveLabel();
-    if ((mx || my) && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
-    if (!mx && !my && raf) { cancelAnimationFrame(raf); raf = 0; }
+    last = performance.now(); if (!raf) raf = requestAnimationFrame(tick);
   }
-  function stopMoving() { mx = my = false; if (raf) cancelAnimationFrame(raf); raf = 0; updateMoveLabel(); }
+  function stopMove() {
+    if (!holding) return;
+    holding = false; mx = my = false;
+    if (raf) cancelAnimationFrame(raf); raf = 0;
+    if (guide.classList.contains('fade')) guide.hidden = true;
+    updateMoveLabel();
+  }
+  function showGuide() { guide.classList.remove('fade'); guide.hidden = false; }
 
   // ---------- actions ----------
   async function enter() {
     if (on) return;
-    on = true;
+    on = true; btn.blur();
+    snapshotPage();                              // freeze what the page looks like right now
     sprites = visibleSprites();
     if (!sprites.length) sprites = await randomSprites();
     overlay.hidden = false;
+    document.documentElement.style.scrollbarGutter = 'stable';   // no layout jump when scrolling is locked
     document.documentElement.style.overflow = document.body.style.overflow = 'hidden';
-    setupCanvas(); paint(true);
-    stopMoving(); guide.hidden = false;
+    setupCanvas(); paint(true); buildLabels();
+    nextAxis = 'x'; holding = false; mx = my = false; updateMoveLabel(); showGuide();
   }
   function exit() {
     if (!on) return;
-    on = false; stopMoving(); sprites = [];
-    overlay.hidden = true; guide.hidden = true;
+    stopMove(); on = false; sprites = []; bg = null;
+    overlay.hidden = true; guide.hidden = true; labelsBox.innerHTML = '';
+    document.documentElement.style.scrollbarGutter = '';
     document.documentElement.style.overflow = document.body.style.overflow = '';
   }
-  async function fresh() {
-    stopMoving();
+  async function fresh() {                       // new set ON TOP of the existing drawing
+    stopMove();
     sprites = await randomSprites();
-    setupCanvas(); paint(true);
+    paint(false); buildLabels();
+  }
+  function resetCanvas() {                       // wipe the drawing, images return to their start spots
+    stopMove();
+    sprites.forEach(s => { s.x = s.hx; s.y = s.hy; });
+    paint(true); syncLabels();
+  }
+  function toggleNames() {
+    showNames = !showNames;
+    namesBtn.classList.toggle('active', showNames);
+    buildLabels();
   }
   function screenshot() {
     flash.style.opacity = '.8'; setTimeout(() => (flash.style.opacity = '0'), 80);
-    canvas.toBlob(blob => {
+    const out = document.createElement('canvas');
+    out.width = canvas.width; out.height = canvas.height;
+    const o = out.getContext('2d');
+    o.fillStyle = '#000'; o.fillRect(0, 0, out.width, out.height);
+    if (bg) o.drawImage(bg, 0, 0);               // frozen page
+    o.drawImage(canvas, 0, 0);                   // + your drawing
+    out.toBlob(blob => {
       if (!blob) return;
       const t = new Date(), p = n => String(n).padStart(2, '0');
       const a = document.createElement('a');
@@ -184,31 +302,44 @@
   }
 
   // ---------- events ----------
+  function bindHold(el) {                        // press & hold: mouse, finger or pen
+    el.addEventListener('pointerdown', e => { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (_) {} startMove(); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => el.addEventListener(t, stopMove));
+  }
+  bindHold(moveBtn); bindHold($('#dGuideMove'));
   btn.addEventListener('click', enter);
-  overlay.querySelector('#dMove').addEventListener('click', cycleMove);
-  overlay.querySelector('#dGuideMove').addEventListener('click', e => { e.stopPropagation(); cycleMove(); });
-  overlay.querySelector('#dNew').addEventListener('click', fresh);
-  overlay.querySelector('#dShot').addEventListener('click', screenshot);
-  overlay.querySelector('#dHelp').addEventListener('click', () => (guide.hidden = false));
-  overlay.querySelector('#dExit').addEventListener('click', exit);
+  $('#dNew').addEventListener('click', fresh);
+  $('#dNames').addEventListener('click', toggleNames);
+  $('#dReset').addEventListener('click', resetCanvas);
+  $('#dShot').addEventListener('click', screenshot);
+  $('#dHelp').addEventListener('click', showGuide);
+  $('#dExit').addEventListener('click', exit);
   guide.addEventListener('click', () => (guide.hidden = true));
-  overlay.addEventListener('click', e => { const b = e.target.closest('button'); if (b) b.blur(); }); // so SPACE never "clicks" a button
+  overlay.addEventListener('click', e => { const b = e.target.closest('button'); if (b) b.blur(); });
   overlay.addEventListener('contextmenu', e => e.preventDefault());
+  overlay.addEventListener('wheel', e => e.preventDefault(), { passive: false });
 
   window.addEventListener('keydown', e => {
     if (!on || e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key.toLowerCase();
-    if (k === ' ') { e.preventDefault(); e.stopPropagation(); if (!e.repeat) cycleMove(); }
+    if (k === ' ') { e.preventDefault(); e.stopPropagation(); if (!e.repeat) startMove(); }
     else if (k === 's') { e.stopPropagation(); screenshot(); }
     else if (k === 'r') { e.stopPropagation(); fresh(); }
-    else if (k === 'h' || k === '?') { e.stopPropagation(); guide.hidden = false; }
+    else if (k === 'c') { e.stopPropagation(); resetCanvas(); }
+    else if (k === 'n') { e.stopPropagation(); toggleNames(); }
+    else if (k === 'h' || k === '?') { e.stopPropagation(); showGuide(); }
     else if (k === 'escape') { e.stopPropagation(); exit(); }
+    else if (['arrowup', 'arrowdown', 'pageup', 'pagedown', 'home', 'end'].includes(k)) e.preventDefault();
   }, true);
-  window.addEventListener('keyup', e => { if (on && e.key === ' ') e.preventDefault(); }, true);
+  window.addEventListener('keyup', e => { if (on && e.key === ' ') { e.preventDefault(); stopMove(); } }, true);
+  window.addEventListener('blur', stopMove);
 
   window.addEventListener('resize', () => {
     if (!on) return;
     if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 160) return;  // phone address bar must not wipe the drawing
-    setupCanvas(); paint(true);
+    const snap = document.createElement('canvas'), oW = W, oH = H;
+    snap.width = canvas.width; snap.height = canvas.height; snap.getContext('2d').drawImage(canvas, 0, 0);
+    setupCanvas();
+    ctx.drawImage(snap, 0, 0, oW, oH);           // keep what was drawn
   });
 })();
