@@ -49,6 +49,16 @@ for root, _, files in os.walk(SRC):
                          "v": int(f.lower().endswith(VID_EXTS))}   # 1 = video
         except Exception as e:
             print("skipped", p, e)
-
+# remove orphaned thumbs (source file moved, renamed or deleted)
+keep = {m["t"] for m in meta.values()}
+for root, _, files in os.walk(OUT):
+    for f in files:
+        tp = os.path.join(root, f).replace("\\", "/")
+        if tp not in keep:
+            os.remove(tp)
+# remove folders left empty
+for root, dirs, files in os.walk(OUT, topdown=False):
+    if not os.listdir(root) and root != OUT:
+        os.rmdir(root)
 json.dump(meta, open("meta.json", "w"), separators=(",", ":"))
 print(len(meta), "files processed")
