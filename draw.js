@@ -10,8 +10,39 @@
   // ---------- UI ----------
   const css = document.createElement('style');
   css.textContent = `
-    #drawBtn{background:#111;color:#aaa;border:none;padding:.3rem .8rem;font-family:inherit;font-size:.9rem;cursor:pointer}
-    #drawBtn:hover{color:#fff}
+    /* page buttons share the draw-mode liquid-glass look */
+    #drawBtn,#aboutBtn,#sortSelect,#likeBtn,#back-btn,#overlayPrev,#overlayNext{
+      background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.015)),rgba(0,0,0,.04);
+      -webkit-backdrop-filter:blur(10px) saturate(1.7);backdrop-filter:blur(10px) saturate(1.7);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.08),
+                 inset 0 0 12px rgba(255,255,255,.05),0 6px 20px rgba(0,0,0,.22);
+      color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);border:none;border-radius:999px;cursor:pointer;opacity:1;
+      font-family:inherit;transition:background .2s,transform .15s}
+    #drawBtn,#aboutBtn,#sortSelect{padding:.3rem .9rem;font-size:.9rem;line-height:1.3}
+    #aboutBtn{margin-left:2em}
+    #aboutBtn,#likeBtn,main h2,#about h2{text-transform:lowercase}      /* lowercase, except key names written in the text */
+    #sortSelect option{background:#111;color:#fff;text-shadow:none}   /* fallback: readable dropdown list */
+    /* see-through glass dropdown where the browser supports styling it (Chrome/Edge 135+) */
+    @supports (appearance:base-select){
+      #sortSelect,#sortSelect::picker(select){appearance:base-select}
+      #sortSelect::picker(select){
+        background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.015)),rgba(0,0,0,.04);
+        -webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);
+        border:0;border-radius:18px;padding:6px;margin-top:6px;color:#fff;
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 24px rgba(0,0,0,.3)}
+      #sortSelect option{background:transparent;color:#fff;padding:6px 14px;border-radius:12px;font-size:.9rem}
+      #sortSelect option:hover,#sortSelect option:focus{background:rgba(255,255,255,.18)}
+      #sortSelect option:checked{background:rgba(255,255,255,.1)}
+      #sortSelect option::checkmark{display:none}
+    }
+    #sortControls,main h2,#about h2{border:0!important}                /* no divider lines around the controls */
+    #likeBtn{padding:.5rem 1.1rem}
+    #back-btn,#overlayPrev,#overlayNext{width:46px;height:46px;padding:0;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+    #drawBtn:hover,#aboutBtn:hover,#sortSelect:hover,#sortSelect:focus,#likeBtn:hover,#back-btn:hover,#overlayPrev:hover,#overlayNext:hover{
+      background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.05)),rgba(0,0,0,.03);color:#fff;outline:none}
+    #drawBtn:active,#aboutBtn:active,#likeBtn:active,#back-btn:active,#overlayPrev:active,#overlayNext:active{transform:scale(.96)}
+    #overlayPrev,#overlayNext{transform:translateY(-50%)}
+    #overlayPrev:active,#overlayNext:active{transform:translateY(-50%) scale(.96)}
     #drawOverlay{position:fixed;inset:0;z-index:10000;background:transparent;touch-action:none;overscroll-behavior:contain;
       user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
     #drawOverlay[hidden]{display:none}
@@ -52,7 +83,7 @@
   document.head.appendChild(fontLink);
 
   const btn = document.createElement('button');
-  btn.id = 'drawBtn'; btn.textContent = 'Draw'; btn.title = 'Draw mode';
+  btn.id = 'drawBtn'; btn.textContent = 'draw'; btn.title = 'draw mode';
   const bar = document.getElementById('sortControls');
   if (bar) bar.appendChild(btn);
   else { btn.style.cssText += ';position:fixed;top:12px;right:12px;z-index:900'; document.body.appendChild(btn); }
@@ -63,18 +94,18 @@
     <canvas id="drawCanvas"></canvas>
     <div id="drawLabels"></div>
     <div id="drawGuide">
-      <p>Drawing mode, have fun!</p>
-      <p>Click or press SPACE: slides → X, tap again ↓ Y </p>
-      <p>Download your drawing by pressing S or the Screenshot button</p>
-      <button class="dBtn" id="dGuideMove">Move (SPACE)</button></div>
+      <p>drawing mode, have fun!</p>
+      <p>click on the MOVE button or press SPACE to move on X-Y </p>
+      <p>download your drawing with the screenshot button or pressing S </p>
+      <button class="dBtn" id="dGuideMove">move (SPACE)</button></div>
     <div id="drawDock">
-      <button class="dBtn" id="dMove">Move (SPACE)</button>
-      <button class="dBtn" id="dNew">New images (R)</button>
-      <button class="dBtn" id="dNames">Names (N)</button>
-      <button class="dBtn" id="dReset">Reset (C)</button>
-      <button class="dBtn" id="dShot">Screenshot (S)</button>
-      <button class="dBtn" id="dHelp" title="Show guide">?</button>
-      <button class="dBtn" id="dExit">Exit (ESC)</button>
+      <button class="dBtn" id="dMove">move (SPACE)</button>
+      <button class="dBtn" id="dNew">new images (R)</button>
+      <button class="dBtn" id="dNames">names (N)</button>
+      <button class="dBtn" id="dReset">reset (C)</button>
+      <button class="dBtn" id="dShot">screenshot (S)</button>
+      <button class="dBtn" id="dHelp" title="show guide">?</button>
+      <button class="dBtn" id="dExit">exit (ESC)</button>
     </div>
     <div id="drawFlash"></div>`;
   document.body.appendChild(overlay);
@@ -246,7 +277,7 @@
   // TAP Move / SPACE : 1 → X, 2 stop, 3 ↓ Y, 4 stop, then loops
   // HOLD Move / SPACE: staircase drag, alternating X and Y runs, only while pressed; letting go returns to the tap state
   function updateMoveLabel() {
-    const t = glitch ? 'Glitching' : mode === 'x' ? 'Moving → X' : mode === 'y' ? 'Moving ↓ Y' : 'Move (SPACE)';
+    const t = glitch ? 'glitching' : mode === 'x' ? 'moving → X' : mode === 'y' ? 'moving ↓ Y' : 'move (SPACE)';
     const act = glitch || mode !== 'off';
     moveBtn.textContent = t; gMove.textContent = t;
     moveBtn.classList.toggle('active', act); gMove.classList.toggle('active', act);
