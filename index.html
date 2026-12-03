@@ -197,19 +197,21 @@
     #overlayNext { right:2vw; }
 
     /* when project text is shown, --reserve (set by JS) keeps the image clear of it */
-    #imageOverlay { --reserve: 0px; padding-bottom: var(--reserve); transition: padding-bottom .2s; }
+    #imageOverlay { --reserve: 0px; --btn: 2.8rem; padding-bottom: var(--reserve); transition: padding-bottom .2s; }
+    /* image + like button: the button sits right under the image, aligned to its right edge */
+    #overlayCol { display:flex; flex-direction:column; align-items:flex-end; gap:.5rem; max-width:90vw; }
     #overlayStage {
       position:relative;
       display:flex;
       max-width:90vw;
-      max-height:min(82vh, calc(100dvh - var(--reserve) - 4vh));
+      max-height:min(82vh, calc(100dvh - var(--reserve) - var(--btn) - 4vh));
       border-radius:1em;
       overflow:hidden;
     }
     #overlayImg {
       display:block;
       max-width:90vw;
-      max-height:min(82vh, calc(100dvh - var(--reserve) - 4vh));
+      max-height:min(82vh, calc(100dvh - var(--reserve) - var(--btn) - 4vh));
       cursor:pointer;
     }
     /* project text: fixed to the bottom of the screen on the dark backdrop, always white.
@@ -227,23 +229,22 @@
       scrollbar-color:#555 transparent;
     }
     @media (max-width: 700px) {            /* phones: text sits just above the like button */
-      #overlayText { right:3vw; bottom:calc(max(2vh, env(safe-area-inset-bottom)) + 3.6rem); max-height:30vh; }
+      #overlayText { right:3vw; bottom:max(2vh, env(safe-area-inset-bottom)); max-height:30vh; }
     }
     #overlayText *{color:inherit;background:none}
     #overlayText a{text-decoration:underline}
     #overlayText .ptext-block + .ptext-block{margin-top:1.2em}
 
     #likeBtn {
-      position:absolute;
-      bottom:max(2vh, env(safe-area-inset-bottom));
-      right:3vw;
-      padding:0.5rem 1rem;
+      position:static;
+      flex:none;
+      padding:0.3rem 0.8rem;
       background:none;
       border:2px solid #fff;
       color:#fff;
       font-family:'Roboto Mono',monospace;
       font-weight:bold;
-      font-size:1rem;
+      font-size:0.85rem;
       cursor:pointer;
       transition:all 0.2s;
     }
@@ -316,12 +317,14 @@ graduation Istanbul Technical University BSc.Architecture 2019, KU Leuven MSc.Ar
 
   <div id="imageOverlay">
     <button id="overlayPrev">&#8592;</button>
-    <div id="overlayStage">
-      <img id="overlayImg" src="" alt="Image Preview">
+    <div id="overlayCol">
+      <div id="overlayStage">
+        <img id="overlayImg" src="" alt="Image Preview">
+      </div>
+      <button id="likeBtn">♡ LIKE 0</button>
     </div>
     <div id="overlayText"></div>
     <button id="overlayNext">&#8594;</button>
-    <button id="likeBtn">♡ LIKE 0</button>
   </div>
 
   <script>

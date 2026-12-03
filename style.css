@@ -4,7 +4,7 @@
   --pt-title-size:   10pt;
   --pt-title-weight: 700;
 
-  --pt-text-size:    8pt;
+  --pt-text-size:    7pt;
   --pt-text-weight:  100;
 
   --pt-line-height:  1.5;
@@ -19,13 +19,9 @@
   font-weight: var(--pt-text-weight) !important;
   line-height: var(--pt-line-height) !important;
   padding: var(--pt-padding) !important;
-}
-
-/* keeps the last lines clear of the like button when scrolled to the end */
-#overlayText::after {
-  content: "";
-  display: block;
-  height: 3.5rem;
+  color: rgba(255,255,255,.82) !important;   /* thin type reads lighter when it isn't pure white */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* every project block uses the full width of the box */
