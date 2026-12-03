@@ -1,10 +1,3 @@
-/* DRAW MODE for the portfolio.
-   - The page you were looking at stays visible (frozen) behind a transparent canvas.
-   - The images on screen become sprites. HOLD Move (button or SPACE) and they slide, leaving trails.
-     Every new hold switches direction: → X, then ↓ Y, then → X ...
-   - NAMES toggles the folder name of every image. NEW IMAGES adds a fresh set on top of your drawing.
-   - RESET wipes the drawing. SCREENSHOT downloads page + drawing as PNG. EXIT returns to the page.
-   Install: put next to index.html and add <script src="draw.js"></script> before </body>. */
 (() => {
   'use strict';
   const MAX_SPRITES = 12, SPEED = 4.8;
@@ -203,9 +196,15 @@
     });
     return shuffle(out).slice(0, MAX_SPRITES);
   }
-  async function randomSprites() {               // fresh set from the whole portfolio
+  async function randomSprites() {               // fresh set from the current category (whole portfolio on the main page)
     const pool = [];
-    if (typeof allProjects !== 'undefined')
+    const add = f => {                           // a folder's images plus all its subfolders'
+      (f.images || []).forEach(n => pool.push(`projects/${f.path}/${n}`));
+      (f.children || []).forEach(add);
+    };
+    const here = (typeof currentStack !== 'undefined' && currentStack.length) ? currentStack[currentStack.length - 1] : null;
+    if (here) add(here);                         // inside a category: only that category's images
+    else if (typeof allProjects !== 'undefined')
       allProjects.forEach(p => (p.images || []).forEach(n => pool.push(`projects/${p.path}/${n}`)));
     shuffle(pool);
     const size = Math.max(110, Math.min(240, Math.min(innerWidth, innerHeight) * 0.3));

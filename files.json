@@ -46,16 +46,13 @@
       "Screenshot 2026-11-28 162054.png",
       "Screenshot 2026-11-28 213639.png",
       "WhatsApp Image 2026-11-30 at 05.18.41 (1).jpeg",
-      "WhatsApp Image 2026-11-30 at 05.18.41 (2).jpeg",
       "WhatsApp Image 2026-11-30 at 05.18.41 (4).jpeg",
       "WhatsApp Image 2026-11-30 at 05.18.41.jpeg",
       "WhatsApp Image 2026-11-30 at 06.30.08.jpeg",
       "WhatsApp Image 2026-11-30 at 06.31.26.jpeg",
       "WhatsApp Image 2026-11-30 at 06.46.02 (1).jpeg",
       "WhatsApp Image 2026-11-30 at 06.46.02 (2).jpeg",
-      "WhatsApp Image 2026-11-30 at 06.46.02 (3).jpeg",
       "WhatsApp Image 2026-11-30 at 06.46.02 (4).jpeg",
-      "WhatsApp Image 2026-11-30 at 06.46.02 (5).jpeg",
       "WhatsApp Image 2026-11-30 at 06.46.02 (6).jpeg",
       "WhatsApp Image 2026-11-30 at 06.46.02 (7).jpeg",
       "WhatsApp Image 2026-11-30 at 06.46.02 (8).jpeg",
@@ -82,6 +79,71 @@
         "pdfs": [],
         "embeds": [],
         "children": [
+          {
+            "name": "01_community",
+            "path": "01_archigrad.io/01_projects/01_community",
+            "type": "folder",
+            "images": [
+              "0.jpeg",
+              "1.jpeg",
+              "2.jpeg",
+              "4.jpeg",
+              "5.jpeg",
+              "6.jpeg",
+              "7.jpeg",
+              "blend.png",
+              "budget.jpg",
+              "built.jpg",
+              "corrupt.jpeg",
+              "dia.png",
+              "diag.png",
+              "exploded.jpg",
+              "field_10.png",
+              "field_11.png",
+              "field_12.png",
+              "field_13.png",
+              "field_14.png",
+              "field_15.png",
+              "field_16.png",
+              "field_17.png",
+              "field_18.png",
+              "field_19.png",
+              "field_2.png",
+              "field_20.png",
+              "field_21.png",
+              "field_22.png",
+              "field_23.png",
+              "field_24.png",
+              "field_25.png",
+              "field_26.png",
+              "field_27.png",
+              "field_28.png",
+              "field_29.png",
+              "field_3.png",
+              "field_30.png",
+              "field_31.png",
+              "field_4.png",
+              "field_5.png",
+              "field_6.png",
+              "field_7.png",
+              "field_8.png",
+              "field_9.png",
+              "int.jpeg",
+              "legal.jpg",
+              "plan.jpg",
+              "pro.jpeg",
+              "process.jpeg",
+              "ren.jpeg",
+              "site.jpeg",
+              "site2.png",
+              "sitee.png",
+              "students.jpeg"
+            ],
+            "videos": [],
+            "pdfs": [],
+            "embeds": [],
+            "children": []
+          },
           {
             "name": "02_arch",
             "path": "01_archigrad.io/01_projects/02_arch",
@@ -593,22 +655,6 @@
         "children": []
       },
       {
-        "name": "kitbash",
-        "path": "02_teaching/kitbash",
-        "type": "folder",
-        "images": [
-          "barcelonachair.png",
-          "kitbashing (2).gif",
-          "wearable-closeup.png",
-          "wearable-karmarenderer.png",
-          "wearable.gif"
-        ],
-        "videos": [],
-        "pdfs": [],
-        "embeds": [],
-        "children": []
-      },
-      {
         "name": "nationalpark",
         "path": "02_teaching/nationalpark",
         "type": "folder",
@@ -646,8 +692,8 @@
         "children": []
       },
       {
-        "name": "skillworkshops",
-        "path": "02_teaching/skillworkshops",
+        "name": "workshops",
+        "path": "02_teaching/workshops",
         "type": "folder",
         "images": [
           "ashoppingplague.png",
@@ -658,8 +704,46 @@
         "embeds": [],
         "children": [
           {
+            "name": "kitbash",
+            "path": "02_teaching/workshops/kitbash",
+            "type": "folder",
+            "images": [
+              "barcelonachair.png",
+              "kitbashing (2).gif",
+              "wearable-closeup.png",
+              "wearable-karmarenderer.png",
+              "wearable.gif"
+            ],
+            "videos": [],
+            "pdfs": [],
+            "embeds": [],
+            "children": []
+          },
+          {
+            "name": "masterslave",
+            "path": "02_teaching/workshops/masterslave",
+            "type": "folder",
+            "images": [
+              "AIA!_studentwork.gif",
+              "Chat_Peachy_mapping.jpg",
+              "bangkok_bts_data_pollution_sound (1).png",
+              "bangkok_bts_data_pollution_sound (2).png",
+              "bangkok_bts_data_pollution_sound (3).png",
+              "bangkok_bts_data_pollution_sound (4).png",
+              "bangkok_bts_data_pollution_sound (5).png",
+              "bangkok_bts_data_pollution_sound (6).png",
+              "bangkok_bts_data_pollution_sound (7).png"
+            ],
+            "videos": [],
+            "pdfs": [],
+            "embeds": [
+              "about.txt"
+            ],
+            "children": []
+          },
+          {
             "name": "osm",
-            "path": "02_teaching/skillworkshops/osm",
+            "path": "02_teaching/workshops/osm",
             "type": "folder",
             "images": [
               "openstreetmap_houdiniLabs (1).jpg",
@@ -680,7 +764,7 @@
           },
           {
             "name": "procedural",
-            "path": "02_teaching/skillworkshops/procedural",
+            "path": "02_teaching/workshops/procedural",
             "type": "folder",
             "images": [
               "intro_procedural_year1 (1).gif",
@@ -700,7 +784,7 @@
           },
           {
             "name": "wrldbld",
-            "path": "02_teaching/skillworkshops/wrldbld",
+            "path": "02_teaching/workshops/wrldbld",
             "type": "folder",
             "images": [
               "0 (1).png",
@@ -761,28 +845,6 @@
             "children": []
           }
         ]
-      },
-      {
-        "name": "workshops",
-        "path": "02_teaching/workshops",
-        "type": "folder",
-        "images": [
-          "AIA!_studentwork.gif",
-          "Chat_Peachy_mapping.jpg",
-          "bangkok_bts_data_pollution_sound (1).png",
-          "bangkok_bts_data_pollution_sound (2).png",
-          "bangkok_bts_data_pollution_sound (3).png",
-          "bangkok_bts_data_pollution_sound (4).png",
-          "bangkok_bts_data_pollution_sound (5).png",
-          "bangkok_bts_data_pollution_sound (6).png",
-          "bangkok_bts_data_pollution_sound (7).png"
-        ],
-        "videos": [],
-        "pdfs": [],
-        "embeds": [
-          "about.txt"
-        ],
-        "children": []
       }
     ]
   },
@@ -796,197 +858,8 @@
     "embeds": [],
     "children": [
       {
-        "name": "Climate",
-        "path": "03_earlierworks/Climate",
-        "type": "folder",
-        "images": [
-          "DIA_Facade.jpg",
-          "DIA_ghent.jpg",
-          "DenderRiver_Arche.jpg",
-          "DenderRiver_Floods_BE (2).jpg",
-          "DenderRiver_Floods_BE.jpg",
-          "Dender_imagine.png",
-          "climatic_ghent.jpg",
-          "climatic_ghent2.jpg",
-          "climatic_ghent3.jpg",
-          "comp_waterLand.jpg",
-          "comp_waterTreatmentLND.jpg",
-          "detail_waterTreatmentFacade.jpg",
-          "experiment_shaurya_india.jpg",
-          "floodablepark_denderriver_ninove-section.jpg",
-          "floodablepark_denderriver_ninove.jpg",
-          "floodablepark_denderriver_ninove2.jpg",
-          "floodablepark_denderriver_ninove3.jpg",
-          "graduationBA_crane.jpg"
-        ],
-        "videos": [
-          "realtimedata_ghent.mp4"
-        ],
-        "pdfs": [],
-        "embeds": [],
-        "children": []
-      },
-      {
-        "name": "Interior",
-        "path": "03_earlierworks/Interior",
-        "type": "folder",
-        "images": [
-          "interior (1).gif",
-          "interior (1).jpg",
-          "interior (2).gif",
-          "interior (3).gif"
-        ],
-        "videos": [],
-        "pdfs": [],
-        "embeds": [],
-        "children": []
-      },
-      {
-        "name": "MAA_istanbul",
-        "path": "03_earlierworks/MAA_istanbul",
-        "type": "folder",
-        "images": [
-          "Faculty.png",
-          "PrimarySchool.png",
-          "istanbul-salacak.png",
-          "salacak_istanbul (1).jpg",
-          "salacak_istanbul (1).png",
-          "salacak_istanbul (2).jpg",
-          "salacak_istanbul (2).png",
-          "salacak_istanbul (3).jpg",
-          "salacak_istanbul (3).png",
-          "salacak_istanbul (4).png",
-          "salacak_istanbul (5).png"
-        ],
-        "videos": [],
-        "pdfs": [],
-        "embeds": [],
-        "children": []
-      },
-      {
-        "name": "STTUW-Latitude",
-        "path": "03_earlierworks/STTUW-Latitude",
-        "type": "folder",
-        "images": [
-          "comp_kumtich_BE (1).jpg",
-          "comp_kumtich_BE (10).jpg",
-          "comp_kumtich_BE (11).jpg",
-          "comp_kumtich_BE (12).jpg",
-          "comp_kumtich_BE (13).jpg",
-          "comp_kumtich_BE (14).jpg",
-          "comp_kumtich_BE (2).jpg",
-          "comp_kumtich_BE (3).jpg",
-          "comp_kumtich_BE (4).jpg",
-          "comp_kumtich_BE (5).jpg",
-          "comp_kumtich_BE (6).jpg",
-          "comp_kumtich_BE (7).jpg",
-          "comp_kumtich_BE (8).jpg",
-          "comp_kumtich_BE (9).jpg"
-        ],
-        "videos": [],
-        "pdfs": [],
-        "embeds": [],
-        "children": []
-      },
-      {
-        "name": "collage",
-        "path": "03_earlierworks/collage",
-        "type": "folder",
-        "images": [
-          "DIA_kitbash.jpg",
-          "bosch_collageengine (1).jpg",
-          "bosch_collageengine (2).jpg",
-          "bosch_collageengine (3).jpg",
-          "collage_ghent (1).jpg",
-          "collage_ghent (2).jpg",
-          "collage_ghent (3).jpg",
-          "drw_designwitharchive (1).gif",
-          "drw_designwitharchive (1).jpg",
-          "drw_designwitharchive (2).jpg",
-          "drw_designwitharchive (3).jpg",
-          "drw_designwitharchive (4).jpg",
-          "drw_designwitharchive (5).jpg",
-          "drw_designwitharchive (6).jpg",
-          "drw_designwitharchive (7).jpg",
-          "drw_designwitharchive (8).jpg",
-          "obfuscated_architecture_houdini_proceduralism_wide_fov_intrinsic_complex_raw_architecture_architect_k2o28259ofuudi9bn6dz_1.png",
-          "obfuscated_architecture_houdini_proceduralism_wide_fov_intrinsic_complex_raw_architecture_architect_qtqv87a7w9hxmd4r78os_14.png"
-        ],
-        "videos": [],
-        "pdfs": [],
-        "embeds": [],
-        "children": [
-          {
-            "name": "ai",
-            "path": "03_earlierworks/collage/ai",
-            "type": "folder",
-            "images": [],
-            "videos": [],
-            "pdfs": [],
-            "embeds": [],
-            "children": [
-              {
-                "name": "ghent",
-                "path": "03_earlierworks/collage/ai/ghent",
-                "type": "folder",
-                "images": [
-                  "0 (1).png",
-                  "0 (2).png",
-                  "0 (3).png",
-                  "0 (4).png",
-                  "0 (5).png",
-                  "0 (6).png"
-                ],
-                "videos": [],
-                "pdfs": [],
-                "embeds": [],
-                "children": []
-              },
-              {
-                "name": "harem",
-                "path": "03_earlierworks/collage/ai/harem",
-                "type": "folder",
-                "images": [],
-                "videos": [],
-                "pdfs": [],
-                "embeds": [],
-                "children": []
-              },
-              {
-                "name": "pages",
-                "path": "03_earlierworks/collage/ai/pages",
-                "type": "folder",
-                "images": [
-                  "1 (1).jpg",
-                  "1 (10).jpg",
-                  "1 (11).jpg",
-                  "1 (12).jpg",
-                  "1 (13).jpg",
-                  "1 (2).jpg",
-                  "1 (3).jpg",
-                  "1 (4).jpg",
-                  "1 (5).jpg",
-                  "1 (6).jpg",
-                  "1 (7).jpg",
-                  "1 (8).jpg",
-                  "1 (9).jpg",
-                  "urbanGame_IST.jpg",
-                  "urbanGame_TR.jpg",
-                  "urbangame1.gif",
-                  "watertreatment_ghent.jpg"
-                ],
-                "videos": [],
-                "pdfs": [],
-                "embeds": [],
-                "children": []
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "name": "master_a-shopping plague",
-        "path": "03_earlierworks/master_a-shopping plague",
+        "name": "a-shopping plague",
+        "path": "03_earlierworks/a-shopping plague",
         "type": "folder",
         "images": [
           "commonresidentialblock.gif",
@@ -1003,7 +876,7 @@
         "children": [
           {
             "name": "a-Shopping Plague__genk_IncipientRaum",
-            "path": "03_earlierworks/master_a-shopping plague/a-Shopping Plague__genk_IncipientRaum",
+            "path": "03_earlierworks/a-shopping plague/a-Shopping Plague__genk_IncipientRaum",
             "type": "folder",
             "images": [
               "2023-05-22 (14).png",
@@ -1089,16 +962,201 @@
         ]
       },
       {
-        "name": "other",
-        "path": "03_earlierworks/other",
+        "name": "collaborations",
+        "path": "03_earlierworks/collaborations",
+        "type": "folder",
+        "images": [],
+        "videos": [],
+        "pdfs": [],
+        "embeds": [],
+        "children": [
+          {
+            "name": "MAA_istanbul",
+            "path": "03_earlierworks/collaborations/MAA_istanbul",
+            "type": "folder",
+            "images": [
+              "Faculty.png",
+              "PrimarySchool.png",
+              "istanbul-salacak.png",
+              "salacak_istanbul (1).jpg",
+              "salacak_istanbul (1).png",
+              "salacak_istanbul (2).jpg",
+              "salacak_istanbul (2).png",
+              "salacak_istanbul (3).jpg",
+              "salacak_istanbul (3).png",
+              "salacak_istanbul (4).png",
+              "salacak_istanbul (5).png"
+            ],
+            "videos": [],
+            "pdfs": [],
+            "embeds": [],
+            "children": []
+          },
+          {
+            "name": "STTUW-Latitude",
+            "path": "03_earlierworks/collaborations/STTUW-Latitude",
+            "type": "folder",
+            "images": [
+              "comp_kumtich_BE (1).jpg",
+              "comp_kumtich_BE (10).jpg",
+              "comp_kumtich_BE (11).jpg",
+              "comp_kumtich_BE (12).jpg",
+              "comp_kumtich_BE (13).jpg",
+              "comp_kumtich_BE (14).jpg",
+              "comp_kumtich_BE (2).jpg",
+              "comp_kumtich_BE (3).jpg",
+              "comp_kumtich_BE (4).jpg",
+              "comp_kumtich_BE (5).jpg",
+              "comp_kumtich_BE (6).jpg",
+              "comp_kumtich_BE (7).jpg",
+              "comp_kumtich_BE (8).jpg",
+              "comp_kumtich_BE (9).jpg"
+            ],
+            "videos": [],
+            "pdfs": [],
+            "embeds": [],
+            "children": []
+          },
+          {
+            "name": "urbanAtolye_istanbul",
+            "path": "03_earlierworks/collaborations/urbanAtolye_istanbul",
+            "type": "folder",
+            "images": [
+              "0.jpg",
+              "1.jpg",
+              "2.jpg",
+              "3.jpg",
+              "5.jpg",
+              "6.jpg",
+              "7.jpg",
+              "comp_TR_Desert (1).png",
+              "comp_TR_Desert (2).png",
+              "comp_TR_Desert (3).png",
+              "comp_TR_Desert (4).png",
+              "comp_TR_Desert (5).png",
+              "comp_TR_Desert (6).png",
+              "dia.jpg",
+              "kolaj_revak.jpg",
+              "sunset.jpg"
+            ],
+            "videos": [],
+            "pdfs": [],
+            "embeds": [],
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "collage",
+        "path": "03_earlierworks/collage",
+        "type": "folder",
+        "images": [],
+        "videos": [],
+        "pdfs": [],
+        "embeds": [],
+        "children": [
+          {
+            "name": "archive",
+            "path": "03_earlierworks/collage/archive",
+            "type": "folder",
+            "images": [
+              "DIA_kitbash.jpg",
+              "bosch_collageengine (1).jpg",
+              "bosch_collageengine (2).jpg",
+              "bosch_collageengine (3).jpg",
+              "drw_designwitharchive (1).gif",
+              "drw_designwitharchive (1).jpg",
+              "drw_designwitharchive (2).jpg",
+              "drw_designwitharchive (3).jpg",
+              "drw_designwitharchive (4).jpg",
+              "drw_designwitharchive (5).jpg",
+              "drw_designwitharchive (6).jpg",
+              "drw_designwitharchive (7).jpg",
+              "drw_designwitharchive (8).jpg"
+            ],
+            "videos": [],
+            "pdfs": [],
+            "embeds": [],
+            "children": []
+          },
+          {
+            "name": "cmp",
+            "path": "03_earlierworks/collage/cmp",
+            "type": "folder",
+            "images": [
+              "comp_2019 (1).jpg",
+              "comp_2019 (2).jpg",
+              "comp_2019 (3).jpg",
+              "comp_2019 (4).jpg",
+              "comp_2020.jpg",
+              "comp_2020.png",
+              "obfuscated_architecture_houdini_proceduralism_wide_fov_intrinsic_complex_raw_architecture_architect_k2o28259ofuudi9bn6dz_1.png",
+              "obfuscated_architecture_houdini_proceduralism_wide_fov_intrinsic_complex_raw_architecture_architect_qtqv87a7w9hxmd4r78os_14.png"
+            ],
+            "videos": [],
+            "pdfs": [],
+            "embeds": [],
+            "children": []
+          },
+          {
+            "name": "gent",
+            "path": "03_earlierworks/collage/gent",
+            "type": "folder",
+            "images": [
+              "0 (1).png",
+              "0 (2).png",
+              "0 (3).png",
+              "0 (4).png",
+              "0 (5).png",
+              "0 (6).png",
+              "collage_ghent (1).jpg",
+              "collage_ghent (2).jpg",
+              "collage_ghent (3).jpg"
+            ],
+            "videos": [],
+            "pdfs": [],
+            "embeds": [],
+            "children": []
+          },
+          {
+            "name": "pages",
+            "path": "03_earlierworks/collage/pages",
+            "type": "folder",
+            "images": [
+              "1 (1).jpg",
+              "1 (10).jpg",
+              "1 (11).jpg",
+              "1 (12).jpg",
+              "1 (13).jpg",
+              "1 (2).jpg",
+              "1 (3).jpg",
+              "1 (4).jpg",
+              "1 (5).jpg",
+              "1 (6).jpg",
+              "1 (7).jpg",
+              "1 (8).jpg",
+              "1 (9).jpg",
+              "urbanGame_IST.jpg",
+              "urbanGame_TR.jpg",
+              "urbangame1.gif",
+              "watertreatment_ghent.jpg"
+            ],
+            "videos": [],
+            "pdfs": [],
+            "embeds": [],
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "interior",
+        "path": "03_earlierworks/interior",
         "type": "folder",
         "images": [
-          "comp_2019 (1).jpg",
-          "comp_2019 (2).jpg",
-          "comp_2019 (3).jpg",
-          "comp_2019 (4).jpg",
-          "comp_2020.jpg",
-          "comp_2020.png"
+          "interior (1).gif",
+          "interior (1).jpg",
+          "interior (2).gif",
+          "interior (3).gif"
         ],
         "videos": [],
         "pdfs": [],
@@ -1106,28 +1164,32 @@
         "children": []
       },
       {
-        "name": "urbanAtolye_istanbul",
-        "path": "03_earlierworks/urbanAtolye_istanbul",
+        "name": "land",
+        "path": "03_earlierworks/land",
         "type": "folder",
         "images": [
-          "0.jpg",
-          "1.jpg",
-          "2.jpg",
-          "3.jpg",
-          "5.jpg",
-          "6.jpg",
-          "7.jpg",
-          "comp_TR_Desert (1).png",
-          "comp_TR_Desert (2).png",
-          "comp_TR_Desert (3).png",
-          "comp_TR_Desert (4).png",
-          "comp_TR_Desert (5).png",
-          "comp_TR_Desert (6).png",
-          "dia.jpg",
-          "kolaj_revak.jpg",
-          "sunset.jpg"
+          "DIA_Facade.jpg",
+          "DIA_ghent.jpg",
+          "DenderRiver_Arche.jpg",
+          "DenderRiver_Floods_BE (2).jpg",
+          "DenderRiver_Floods_BE.jpg",
+          "Dender_imagine.png",
+          "climatic_ghent.jpg",
+          "climatic_ghent2.jpg",
+          "climatic_ghent3.jpg",
+          "comp_waterLand.jpg",
+          "comp_waterTreatmentLND.jpg",
+          "detail_waterTreatmentFacade.jpg",
+          "experiment_shaurya_india.jpg",
+          "floodablepark_denderriver_ninove-section.jpg",
+          "floodablepark_denderriver_ninove.jpg",
+          "floodablepark_denderriver_ninove2.jpg",
+          "floodablepark_denderriver_ninove3.jpg",
+          "graduationBA_crane.jpg"
         ],
-        "videos": [],
+        "videos": [
+          "realtimedata_ghent.mp4"
+        ],
         "pdfs": [],
         "embeds": [],
         "children": []
