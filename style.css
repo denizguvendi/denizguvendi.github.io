@@ -1,3 +1,48 @@
+:root {
+  --pt-font:        'JetBrains Mono', monospace;
+
+  --pt-title-size:   10pt;
+  --pt-title-weight: 700;
+
+  --pt-text-size:    8pt;
+  --pt-text-weight:  100;
+
+  --pt-line-height:  1.5;
+  --pt-padding:      0;               /* extra space inside the text box */
+  --pt-gap:          .7em;            /* space between paragraphs */
+}
+
+/* the box itself */
+#overlayText {
+  font-family: var(--pt-font) !important;
+  font-size: var(--pt-text-size) !important;
+  font-weight: var(--pt-text-weight) !important;
+  line-height: var(--pt-line-height) !important;
+  padding: var(--pt-padding) !important;
+}
+
+/* keeps the last lines clear of the like button when scrolled to the end */
+#overlayText::after {
+  content: "";
+  display: block;
+  height: 3.5rem;
+}
+
+/* every project block uses the full width of the box */
+#overlayText .ptext-block {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* everything inside: forces your .html files' own inline sizes/weights to obey */
+#overlayText * {
+  font-family: var(--pt-font) !important;
+  font-size: var(--pt-text-size) !important;
+  font-weight: var(--pt-text-weight) !important;
+  line-height: var(--pt-line-height) !important;
+  margin: 0;
+}
+
 /* titles: all heading levels, 10pt, no line */
 #overlayText h1, #overlayText h2, #overlayText h3,
 #overlayText h4, #overlayText h5, #overlayText h6,
@@ -9,6 +54,17 @@
   font-weight: var(--pt-title-weight) !important;
   line-height: var(--pt-line-height) !important;
 }
+
+/* plain text */
+#overlayText p, #overlayText li, #overlayText span, #overlayText div {
+  font-size: var(--pt-text-size);
+  font-weight: var(--pt-text-weight);
+}
+#overlayText p, #overlayText ul, #overlayText ol,
+#overlayText h1, #overlayText h2, #overlayText h3 { margin-bottom: var(--pt-gap); }
+
+/* bold inside body text: set to 700 for real bold, or 100 to keep everything thin */
+#overlayText b, #overlayText strong { font-weight: 400 !important; }
 
 /* remove every kind of line inside the text box */
 #overlayText *,
@@ -28,12 +84,28 @@
   display: none !important;
 }
 #overlayText hr { display: none !important; }
-/* website thumbnails: centered row, identical size */
+
+/* media never wider than the box, and centred */
+#overlayText img,
+#overlayText video,
+#overlayText iframe,
+#overlayText table {
+  max-width: 100%;
+  height: auto;
+}
+#overlayText img,
+#overlayText video {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* website thumbnails: centred row, identical size */
 #overlayText .embeds {
   display: flex;
-  justify-content: center;   /* centers the row */
+  justify-content: center;
   align-items: flex-start;
-  flex-wrap: wrap;           /* wraps on narrow screens */
+  flex-wrap: wrap;
   gap: 1em;
   margin: 0 auto var(--pt-gap);
 }
@@ -45,8 +117,8 @@
 #overlayText .embeds img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;       /* same height for all, whatever the source image */
-  object-fit: cover;         /* crops to fit instead of stretching */
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
 }
 #overlayText .embeds span {
   display: block;

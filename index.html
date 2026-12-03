@@ -217,7 +217,7 @@
     #overlayText {
       position:absolute;
       left:3vw;
-      right:calc(3vw + 170px);            /* leaves room for the like button */
+      right:3vw;                          /* symmetric with left, so the text is centred / full width */
       bottom:max(2vh, env(safe-area-inset-bottom));
       max-height:38vh;
       overflow:auto;
@@ -279,16 +279,16 @@
   </header>
 
   <div id="sortControls">
-    <label for="sortSelect">Sort:</label>
+    <label for="sortSelect">sort</label>
     <select id="sortSelect">
-      <option value="default" selected>Default</option>
-      <option value="likes">Likes</option>
-      <option value="luminance">Brightness</option>
-      <option value="red-blue">Red → Blue</option>
-      <option value="blue-red">Blue → Red</option>
-      <option value="green-blue">Green → Blue</option>
-      <option value="blue-green">Blue → Green</option>
-      <option value="size">File size</option>
+      <option value="default" selected>random</option>
+      <option value="likes">likes</option>
+      <option value="luminance">brightness</option>
+      <option value="red-blue">red to blue</option>
+      <option value="blue-red">blue to red</option>
+      <option value="green-blue">green to blue</option>
+      <option value="blue-green">blue to green</option>
+      <option value="size">file size</option>
     </select>
   </div>
 
