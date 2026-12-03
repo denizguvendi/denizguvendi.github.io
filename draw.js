@@ -7,8 +7,9 @@
    Install: put next to index.html and add <script src="draw.js"></script> before </body>. */
 (() => {
   'use strict';
-  const MAX_SPRITES = 12, SPEED = 1.8;
-  let on = false, mx = false, my = false, holding = false, nextAxis = 'x', showNames = false;
+  const MAX_SPRITES = 12, SPEED = 3.8;
+  let on = false, mode = 'off', glitch = false, pressed = false, pressTimer = 0, showNames = false;
+  const HOLD_MS = 260;                           // longer press than this = glitch
   let sprites = [], raf = 0, last = 0, bg = null;
   let W = 0, H = 0, lastW = innerWidth, lastH = innerHeight;
 
@@ -22,24 +23,23 @@
     #drawOverlay[hidden]{display:none}
     #drawCanvas{display:block;width:100%;height:100%}
     #drawLabels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-    .dLabel{position:absolute;left:0;top:0;white-space:nowrap;color:#fff;font:11px 'Roboto Mono',monospace;
-      text-shadow:0 1px 3px rgba(0,0,0,.6);padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.28);
-      -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);will-change:transform}
+    .dLabel{position:absolute;left:0;top:0;white-space:nowrap;color:#00ff41;font:11px 'Roboto Mono',monospace;
+      will-change:transform}
     #drawDock{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
       max-width:96vw;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-    /* liquid glass: see-through, blurred backdrop, light edge, soft shadow */
+    /* liquid glass: very see-through, lightly blurred backdrop, soft light edge */
     .dBtn,#drawGuide{
-      background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.05)),rgba(20,20,20,.16);
-      -webkit-backdrop-filter:blur(16px) saturate(1.8);backdrop-filter:blur(16px) saturate(1.8);
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),
-                 inset 0 0 14px rgba(255,255,255,.08),0 6px 22px rgba(0,0,0,.35)}
-    .dBtn{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55);border:none;padding:9px 16px;border-radius:999px;cursor:pointer;
+      background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.015)),rgba(0,0,0,.04);
+      -webkit-backdrop-filter:blur(10px) saturate(1.7);backdrop-filter:blur(10px) saturate(1.7);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.08),
+                 inset 0 0 12px rgba(255,255,255,.05),0 6px 20px rgba(0,0,0,.22)}
+    .dBtn{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);border:none;padding:9px 16px;border-radius:999px;cursor:pointer;
       font-family:'Roboto Mono',monospace;font-size:12px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
       transition:background .2s,transform .15s}
-    .dBtn:hover{background:linear-gradient(135deg,rgba(255,255,255,.4),rgba(255,255,255,.12)),rgba(20,20,20,.1)}
+    .dBtn:hover{background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.05)),rgba(0,0,0,.03)}
     .dBtn:active{transform:scale(.96)}
-    .dBtn.active{background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(255,255,255,.3)),rgba(255,255,255,.1);
-      color:#000;text-shadow:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 22px rgba(255,255,255,.45),0 6px 22px rgba(0,0,0,.3)}
+    .dBtn.active{background:linear-gradient(135deg,rgba(255,255,255,.4),rgba(255,255,255,.14));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 0 22px rgba(255,255,255,.5),0 6px 20px rgba(0,0,0,.22)}
     #dMove,#dGuideMove{touch-action:none;min-width:182px}
     #dHelp{width:36px;padding:9px 0}
     #drawGuide{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(92vw,400px);
@@ -53,6 +53,9 @@
     #drawFlash{position:absolute;inset:0;background:#fff;opacity:0;transition:opacity .25s;pointer-events:none}
     @media (pointer:coarse){.dBtn{padding:12px 16px;font-size:13px}#dHelp{width:44px}}`;
   document.head.appendChild(css);
+  const fontLink = document.createElement('link');
+  fontLink.rel = 'stylesheet'; fontLink.href = 'https://fonts.googleapis.com/css2?family=JetBrains+Mono&display=swap';
+  document.head.appendChild(fontLink);
 
   const btn = document.createElement('button');
   btn.id = 'drawBtn'; btn.textContent = 'Draw'; btn.title = 'Draw mode';
@@ -65,13 +68,13 @@
   overlay.innerHTML = `
     <canvas id="drawCanvas"></canvas>
     <div id="drawLabels"></div>
-    <div id="drawGuide"><b>DRAW MODE</b>
-      <p>The page is frozen behind your drawing. HOLD MOVE (or hold SPACE) and the images on screen slide and leave trails.</p>
-      <p>Every new hold switches direction: → X, then ↓ Y, then → X again.</p>
-      <p>NAMES shows folder names. NEW IMAGES adds a fresh set on top. RESET wipes the drawing. SCREENSHOT saves a PNG. EXIT returns to the page.</p>
-      <button class="dBtn" id="dGuideMove">Hold to move (SPACE)</button></div>
+    <div id="drawGuide">
+      <p>Drawing mode, have fun!</p>
+      <p>Click or press SPACE: slides → X, tap again ↓ Y </p>
+      <p>Download your drawing by pressing S or the Screenshot button</p>
+      <button class="dBtn" id="dGuideMove">Move (SPACE)</button></div>
     <div id="drawDock">
-      <button class="dBtn" id="dMove">Hold to move (SPACE)</button>
+      <button class="dBtn" id="dMove">Move (SPACE)</button>
       <button class="dBtn" id="dNew">New images (R)</button>
       <button class="dBtn" id="dNames">Names (N)</button>
       <button class="dBtn" id="dReset">Reset (C)</button>
@@ -83,7 +86,7 @@
   document.body.appendChild(overlay);
   const $ = id => overlay.querySelector(id);
   const canvas = $('#drawCanvas'), ctx = canvas.getContext('2d'), guide = $('#drawGuide'),
-        moveBtn = $('#dMove'), flash = $('#drawFlash'), labelsBox = $('#drawLabels'), namesBtn = $('#dNames');
+        moveBtn = $('#dMove'), flash = $('#drawFlash'), labelsBox = $('#drawLabels'), namesBtn = $('#dNames'), gMove = $('#dGuideMove');
 
   // ---------- helpers ----------
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -104,10 +107,36 @@
   const loadImg = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
 
   function cover(c, img, x, y, w, h) {           // object-fit: cover, like the grid cards
-    const iw = img.naturalWidth, ih = img.naturalHeight;
+    const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
     if (!iw || !ih) return;
     const k = Math.max(w / iw, h / ih), sw = w / k, sh = h / k;
     c.drawImage(img, (iw - sw) / 2, (ih - sh) / 2, sw, sh, x, y, w, h);
+  }
+
+  const T0 = 205, T1 = 245;                      // whites: channel value where fading starts / fully transparent
+  const B0 = 45, B1 = 12;                        // blacks: brightest channel where fading starts / fully transparent
+  function keyWhite(img) {                       // returns a copy of the image with whites and blacks removed
+    try {
+      const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+      const k = Math.min(1, 512 / Math.max(iw, ih)), w = Math.max(1, Math.round(iw * k)), h = Math.max(1, Math.round(ih * k));
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const x = c.getContext('2d'); x.drawImage(img, 0, 0, w, h);
+      const im = x.getImageData(0, 0, w, h), d = im.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const m = Math.min(d[i], d[i + 1], d[i + 2]);          // "whiteness" = the darkest channel
+        if (m >= T1) d[i + 3] = 0;
+        else if (m > T0) d[i + 3] = Math.round(d[i + 3] * (T1 - m) / (T1 - T0));
+        const M = Math.max(d[i], d[i + 1], d[i + 2]);          // "blackness" = the brightest channel
+        if (M <= B1) d[i + 3] = 0;
+        else if (M < B0) d[i + 3] = Math.round(d[i + 3] * (M - B1) / (B0 - B1));
+      }
+      x.putImageData(im, 0, 0);
+      return c;
+    } catch (e) { return null; }                 // tainted / unreadable: fall back to the original
+  }
+  function skin(s) {
+    if (s.keyed === undefined) s.keyed = keyWhite(s.img);
+    return s.keyed || s.img;
   }
 
   function setupCanvas() {
@@ -119,7 +148,7 @@
   }
   function paint(clear) {                        // canvas is transparent: the page shows through
     if (clear) ctx.clearRect(0, 0, W, H);
-    sprites.forEach(s => cover(ctx, s.img, s.x, s.y, s.w, s.h));
+    sprites.forEach(s => cover(ctx, skin(s), s.x, s.y, s.w, s.h));
   }
 
   // ---------- frozen page snapshot (used for the screenshot) ----------
@@ -213,37 +242,60 @@
     });
   }
 
-  // ---------- movement: HOLD to move ----------
+  // ---------- movement ----------
+  // TAP Move / SPACE : slide → X, tap again ↓ Y, tap again stop (keeps going until you stop it)
+  // HOLD Move / SPACE: staircase drag, alternating X and Y runs, only while pressed; letting go returns to the tap state
   function updateMoveLabel() {
-    const t = !holding ? 'Hold to move (SPACE)' : mx ? 'Moving → X' : 'Moving ↓ Y';
-    moveBtn.textContent = t; $('#dGuideMove').textContent = t;
-    moveBtn.classList.toggle('active', holding); $('#dGuideMove').classList.toggle('active', holding);
+    const t = glitch ? 'Glitching' : mode === 'x' ? 'Moving → X' : mode === 'y' ? 'Moving ↓ Y' : 'Move (SPACE)';
+    const act = glitch || mode !== 'off';
+    moveBtn.textContent = t; gMove.textContent = t;
+    moveBtn.classList.toggle('active', act); gMove.classList.toggle('active', act);
   }
+  const wrap = s => {
+    if (s.x > W) s.x = -s.w; else if (s.x < -s.w) s.x = W;
+    if (s.y > H) s.y = -s.h; else if (s.y < -s.h) s.y = H;
+  };
   function tick(now) {
     raf = requestAnimationFrame(tick);
     const dt = Math.min(2.5, (now - last) / 16.667); last = now;
-    sprites.forEach(s => {
-      if (mx) { s.x += s.vx * dt; if (s.x > W) s.x = -s.w; else if (s.x < -s.w) s.x = W; }
-      if (my) { s.y += s.vy * dt; if (s.y > H) s.y = -s.h; else if (s.y < -s.h) s.y = H; }
-    });
+    if (glitch) {                                // hold: staircase drag, X run then Y run, at the normal move speed
+      sprites.forEach(s => {                     // staircase: a run along X, then a run along Y, same speed throughout
+        if (!s.gLen) { s.gLen = 5 + Math.random() * 90; s.gAxis = Math.random() < .8 ? 'x' : 'y'; s.gLeft = s.gLen; }
+        const v = s.gAxis === 'x' ? s.vx : s.vy, d = Math.abs(v) * dt;
+        if (s.gAxis === 'x') s.x += Math.sign(v) * d; else s.y += Math.sign(v) * d;
+        s.gLeft -= d;
+        if (s.gLeft <= 0) { s.gAxis = s.gAxis === 'x' ? 'y' : 'x'; s.gLeft = s.gLen; }
+        wrap(s);
+      });
+    } else {
+      sprites.forEach(s => { if (mode === 'x') s.x += s.vx * dt; else s.y += s.vy * dt; wrap(s); });
+    }
     paint(false);                                // never erased = trails
     syncLabels();
   }
-  function startMove() {
-    if (holding || !on) return;
-    holding = true;
-    if (nextAxis === 'x') mx = true; else my = true;
-    nextAxis = nextAxis === 'x' ? 'y' : 'x';     // next hold goes the other way
-    guide.classList.add('fade');
-    updateMoveLabel();
-    last = performance.now(); if (!raf) raf = requestAnimationFrame(tick);
+  function ensureLoop() {
+    const need = glitch || mode !== 'off';
+    if (need && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    if (!need && raf) { cancelAnimationFrame(raf); raf = 0; }
   }
-  function stopMove() {
-    if (!holding) return;
-    holding = false; mx = my = false;
-    if (raf) cancelAnimationFrame(raf); raf = 0;
+  function pressDown() {
+    if (pressed || !on) return;
+    pressed = true;
+    guide.classList.add('fade');
+    pressTimer = setTimeout(() => { pressTimer = 0; glitch = true; updateMoveLabel(); ensureLoop(); }, HOLD_MS);
+  }
+  function pressUp() {
+    if (!pressed) return;
+    pressed = false;
+    if (pressTimer) { clearTimeout(pressTimer); pressTimer = 0; mode = mode === 'off' ? 'x' : mode === 'x' ? 'y' : 'off'; } // tap
+    else glitch = false;                                                                                                  // end of hold
     if (guide.classList.contains('fade')) guide.hidden = true;
-    updateMoveLabel();
+    updateMoveLabel(); ensureLoop();
+  }
+  function stopAll() {
+    pressed = false; if (pressTimer) { clearTimeout(pressTimer); pressTimer = 0; }
+    glitch = false; mode = 'off';
+    ensureLoop(); updateMoveLabel();
   }
   function showGuide() { guide.classList.remove('fade'); guide.hidden = false; }
 
@@ -251,6 +303,7 @@
   async function enter() {
     if (on) return;
     on = true; btn.blur();
+    try { document.fonts.load('16px "JetBrains Mono"'); } catch (e) {}
     snapshotPage();                              // freeze what the page looks like right now
     sprites = visibleSprites();
     if (!sprites.length) sprites = await randomSprites();
@@ -258,22 +311,22 @@
     document.documentElement.style.scrollbarGutter = 'stable';   // no layout jump when scrolling is locked
     document.documentElement.style.overflow = document.body.style.overflow = 'hidden';
     setupCanvas(); paint(true); buildLabels();
-    nextAxis = 'x'; holding = false; mx = my = false; updateMoveLabel(); showGuide();
+    stopAll(); showGuide();
   }
   function exit() {
     if (!on) return;
-    stopMove(); on = false; sprites = []; bg = null;
+    stopAll(); on = false; sprites = []; bg = null;
     overlay.hidden = true; guide.hidden = true; labelsBox.innerHTML = '';
     document.documentElement.style.scrollbarGutter = '';
     document.documentElement.style.overflow = document.body.style.overflow = '';
   }
   async function fresh() {                       // new set ON TOP of the existing drawing
-    stopMove();
+    stopAll();
     sprites = await randomSprites();
     paint(false); buildLabels();
   }
   function resetCanvas() {                       // wipe the drawing, images return to their start spots
-    stopMove();
+    stopAll();
     sprites.forEach(s => { s.x = s.hx; s.y = s.hy; });
     paint(true); syncLabels();
   }
@@ -282,7 +335,7 @@
     namesBtn.classList.toggle('active', showNames);
     buildLabels();
   }
-  function screenshot() {
+  async function screenshot() {
     flash.style.opacity = '.8'; setTimeout(() => (flash.style.opacity = '0'), 80);
     const out = document.createElement('canvas');
     out.width = canvas.width; out.height = canvas.height;
@@ -290,6 +343,15 @@
     o.fillStyle = '#000'; o.fillRect(0, 0, out.width, out.height);
     if (bg) o.drawImage(bg, 0, 0);               // frozen page
     o.drawImage(canvas, 0, 0);                   // + your drawing
+    try {                                        // make sure the watermark font is ready (max 1.5 s)
+      await Promise.race([document.fonts.load('16px "JetBrains Mono"'), new Promise(r => setTimeout(r, 1500))]);
+    } catch (e) {}
+    const fs = Math.max(13 * dprNow(), Math.round(out.width * 0.011));
+    o.font = `400 ${fs}px "JetBrains Mono", monospace`;
+    o.textAlign = 'right'; o.textBaseline = 'bottom';
+    o.shadowColor = 'rgba(0,0,0,.55)'; o.shadowBlur = fs * 0.3;
+    o.fillStyle = 'rgba(255,255,255,.92)';
+    o.fillText('denizguvendi.github.io', out.width - fs, out.height - fs * 0.9);
     out.toBlob(blob => {
       if (!blob) return;
       const t = new Date(), p = n => String(n).padStart(2, '0');
@@ -302,11 +364,11 @@
   }
 
   // ---------- events ----------
-  function bindHold(el) {                        // press & hold: mouse, finger or pen
-    el.addEventListener('pointerdown', e => { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (_) {} startMove(); });
-    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => el.addEventListener(t, stopMove));
+  function bindHold(el) {                        // mouse, finger or pen: short press = tap, long press = hold
+    el.addEventListener('pointerdown', e => { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (_) {} pressDown(); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => el.addEventListener(t, pressUp));
   }
-  bindHold(moveBtn); bindHold($('#dGuideMove'));
+  bindHold(moveBtn); bindHold(gMove);
   btn.addEventListener('click', enter);
   $('#dNew').addEventListener('click', fresh);
   $('#dNames').addEventListener('click', toggleNames);
@@ -319,10 +381,16 @@
   overlay.addEventListener('contextmenu', e => e.preventDefault());
   overlay.addEventListener('wheel', e => e.preventDefault(), { passive: false });
 
+  window.addEventListener('keydown', e => {      // D starts draw mode from anywhere (not while typing)
+    if (on || e.ctrlKey || e.metaKey || e.altKey || e.key.toLowerCase() !== 'd') return;
+    const t = e.target, tag = t && t.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+    e.preventDefault(); enter();
+  });
   window.addEventListener('keydown', e => {
     if (!on || e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key.toLowerCase();
-    if (k === ' ') { e.preventDefault(); e.stopPropagation(); if (!e.repeat) startMove(); }
+    if (k === ' ') { e.preventDefault(); e.stopPropagation(); if (!e.repeat) pressDown(); }
     else if (k === 's') { e.stopPropagation(); screenshot(); }
     else if (k === 'r') { e.stopPropagation(); fresh(); }
     else if (k === 'c') { e.stopPropagation(); resetCanvas(); }
@@ -331,8 +399,8 @@
     else if (k === 'escape') { e.stopPropagation(); exit(); }
     else if (['arrowup', 'arrowdown', 'pageup', 'pagedown', 'home', 'end'].includes(k)) e.preventDefault();
   }, true);
-  window.addEventListener('keyup', e => { if (on && e.key === ' ') { e.preventDefault(); stopMove(); } }, true);
-  window.addEventListener('blur', stopMove);
+  window.addEventListener('keyup', e => { if (on && e.key === ' ') { e.preventDefault(); pressUp(); } }, true);
+  window.addEventListener('blur', pressUp);
 
   window.addEventListener('resize', () => {
     if (!on) return;
