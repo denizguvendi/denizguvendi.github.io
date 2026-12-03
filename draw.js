@@ -7,8 +7,9 @@
    Install: put next to index.html and add <script src="draw.js"></script> before </body>. */
 (() => {
   'use strict';
-  const MAX_SPRITES = 12, SPEED = 3.8;
+  const MAX_SPRITES = 12, SPEED = 4.8;
   let on = false, mode = 'off', glitch = false, pressed = false, pressTimer = 0, showNames = false;
+  let nextAxis = 'x';                            // which axis the next tap starts
   const HOLD_MS = 260;                           // longer press than this = glitch
   let sprites = [], raf = 0, last = 0, bg = null;
   let W = 0, H = 0, lastW = innerWidth, lastH = innerHeight;
@@ -243,7 +244,7 @@
   }
 
   // ---------- movement ----------
-  // TAP Move / SPACE : slide → X, tap again ↓ Y, tap again stop (keeps going until you stop it)
+  // TAP Move / SPACE : 1 → X, 2 stop, 3 ↓ Y, 4 stop, then loops
   // HOLD Move / SPACE: staircase drag, alternating X and Y runs, only while pressed; letting go returns to the tap state
   function updateMoveLabel() {
     const t = glitch ? 'Glitching' : mode === 'x' ? 'Moving → X' : mode === 'y' ? 'Moving ↓ Y' : 'Move (SPACE)';
@@ -260,7 +261,7 @@
     const dt = Math.min(2.5, (now - last) / 16.667); last = now;
     if (glitch) {                                // hold: staircase drag, X run then Y run, at the normal move speed
       sprites.forEach(s => {                     // staircase: a run along X, then a run along Y, same speed throughout
-        if (!s.gLen) { s.gLen = 5 + Math.random() * 90; s.gAxis = Math.random() < .8 ? 'x' : 'y'; s.gLeft = s.gLen; }
+        if (!s.gLen) { s.gLen = 5 + Math.random() * 90; s.gAxis = Math.random() < .5 ? 'x' : 'y'; s.gLeft = s.gLen; }
         const v = s.gAxis === 'x' ? s.vx : s.vy, d = Math.abs(v) * dt;
         if (s.gAxis === 'x') s.x += Math.sign(v) * d; else s.y += Math.sign(v) * d;
         s.gLeft -= d;
@@ -287,7 +288,7 @@
   function pressUp() {
     if (!pressed) return;
     pressed = false;
-    if (pressTimer) { clearTimeout(pressTimer); pressTimer = 0; mode = mode === 'off' ? 'x' : mode === 'x' ? 'y' : 'off'; } // tap
+    if (pressTimer) { clearTimeout(pressTimer); pressTimer = 0; if (mode === 'off') mode = nextAxis; else { nextAxis = mode === 'x' ? 'y' : 'x'; mode = 'off'; } } // tap: X, stop, Y, stop, loop
     else glitch = false;                                                                                                  // end of hold
     if (guide.classList.contains('fade')) guide.hidden = true;
     updateMoveLabel(); ensureLoop();
@@ -302,7 +303,7 @@
   // ---------- actions ----------
   async function enter() {
     if (on) return;
-    on = true; btn.blur();
+    on = true; nextAxis = 'x'; btn.blur();
     try { document.fonts.load('16px "JetBrains Mono"'); } catch (e) {}
     snapshotPage();                              // freeze what the page looks like right now
     sprites = visibleSprites();
